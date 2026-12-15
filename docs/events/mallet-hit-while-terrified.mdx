@@ -3,21 +3,20 @@ title: mallet_hit_while_terrified
 description: Fires when a TARDIS frozen in terror is hit, on the way to snapping out of it.
 ---
 
-<EventInfo
-  name="mallet_hit_while_terrified"
-  fires="it's hit while frozen in terror of the hitter"
-  you="whoever swung it"
-  numbers="progress"
-  cooldown="none, every hit"
-  refuse="no"
-  builtin="aggressive"
-/>
+| | |
+|---|---|
+| Fires when | it's hit while frozen in terror of the hitter |
+| "You" is | whoever swung it |
+| Extra numbers | progress |
+| Cooldown | none, every hit |
+| Can stop a take-off | no |
+| Used by | aggressive |
 
 When a TARDIS is [terrified](../mind/fear.mdx#the-ladder) of someone who has hurt it, it **freezes**: nothing on the
 console moves for them. Hitting it again doesn't do the usual [`mallet_hit`](mallet-hit.mdx). It fires this event
 instead, and every hit brings it closer to **snapping out of it**.
 
-This is the darkest event in the system. Most personalities should leave it alone and let the defaults speak. The
+Most personalities leave this event alone and rely on the default messages. The
 aggressive personality uses it to fight like a cornered animal.
 
 ## How snapping out works
@@ -26,7 +25,7 @@ aggressive personality uses it to fight like a cornered animal.
    [`hits_to_snap_out_of_terror`](../files/personality-file.md#mallet).
 2. Each hit counts towards it. **`progress`** is how far along it is, from just above 0 up to 1 on the last hit.
 3. On the last hit it gives in. It does what the hitter wants for **30 seconds** ([cowed](../mind/fear.mdx#cowed)), and
-   they earn an advancement nobody should be proud of.
+   they earn an advancement.
 4. Until then, if nothing reacted, it tells them it's resisting.
 
 All the usual damage from a hit still happens first: fear, stress, trust, trauma, betrayal. That means it's still

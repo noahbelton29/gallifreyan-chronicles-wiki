@@ -2,8 +2,7 @@
 title: The personality file
 ---
 
-<p className="hatnote">For a walkthrough instead of a reference, see <a href="first-personality">Your first
-personality</a>.</p>
+> For a walkthrough instead of a reference, see <a href="first-personality">Your first personality</a>.
 
 A personality is a JSON object with up to four fields. Every field is optional, and anything you leave out uses the
 default listed here. A field that isn't on this page is an error, so a typo like `"mallett"` gets caught when the pack

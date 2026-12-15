@@ -114,7 +114,7 @@ Messages don't spam. If the same person got a message from it in the last few se
 `key` is a translation key without the `message.gallifreyan_chronicles.` start. So `"key": "mallet_seen_flinch"` shows
 whatever `message.gallifreyan_chronicles.mallet_seen_flinch` says in the player's language.
 
-To write your own line, add it to a resource pack's language file:
+To write your own line, add it to a language file in your addon's `assets/`:
 
 ```json title="assets/moody/lang/en_us.json"
 {
@@ -122,8 +122,8 @@ To write your own line, add it to a resource pack's language file:
 }
 ```
 
-and use `"key": "sulky_ignores_you"`. Data packs can't hold language files, so this part has to go in a resource pack
-(or a mod) alongside your data pack. If the player doesn't have it, they'll see the raw key, which is ugly but harmless.
+and use `"key": "sulky_ignores_you"`. A data addon loads its `assets/` as well as its `data/`, so both go in the same
+addon. Players need the addon installed to see the text. Without it they see the raw key.
 
 ## Effects
 

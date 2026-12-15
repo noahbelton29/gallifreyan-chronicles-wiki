@@ -11,36 +11,19 @@ page goes through the whole decision, start to finish.
 
 Every time someone pulls the take-off lever, this happens in order:
 
-<Steps>
-  <Step title="Strangers can give traits away">
-    If the pilot isn't the owner and the TARDIS is either stressed (25 or more) or unwilling, traits set to
-    <code>a_stranger_upsets_it</code> get revealed.
-  </Step>
-  <Step title="Is it unwilling?">
-    <p>It's unwilling if <b>either</b> of these is true:</p>
-    <ul>
-      <li>stress is at or above <code>stress_above</code>, minus the traits' <code>refuses_sooner_by</code>, minus <code>refuses_strangers_sooner_by</code> if the pilot isn't the owner</li>
-      <li>trust in the pilot is below <code>trust_below</code>, plus those same trait shifts, plus up to 50 more if it has <a href="trauma#ptsd">PTSD</a> and hasn't accepted the pilot</li>
-    </ul>
-    <p>If it isn't unwilling, it flies. It may gain 1 trust for being treated gently (at most once a minute), and any balking or anger is forgotten.</p>
-  </Step>
-  <Step title="It gives itself away">
-    From here on it's unwilling, and that's visible: its personality is revealed, along with any traits set to <code>it_refuses</code>.
-  </Step>
-  <Step title="Is it cowed?">
-    If the pilot scares it past <code>fear_needed_to_obey</code>, or it's just been snapped out of terror, it gives in.
-    It flies, but gains 4 stress, loses 4 trust in the pilot, and the pilot's trauma goes up by 1.
-  </Step>
-  <Step title="Traits react" yours>
-    Each trait's <code>unwilling_to_fly</code> actions run, in order.
-  </Step>
-  <Step title="The personality reacts" yours>
-    If no trait has refused yet, the personality's <code>unwilling_to_fly</code> actions run.
-  </Step>
-  <Step title="The verdict">
-    Whatever the last refusal action decided happens: a balk, a worked-up balk, or a refusal. If nothing refused, it flies.
-  </Step>
-</Steps>
+1. **Strangers can give traits away**. If the pilot isn't the owner and the TARDIS is either stressed (25 or more) or unwilling, traits set to
+   `a_stranger_upsets_it` get revealed.
+2. **Is it unwilling?** It's unwilling if **either** of these is true:
+   - stress is at or above `stress_above`, minus the traits' `refuses_sooner_by`, minus `refuses_strangers_sooner_by` if the pilot isn't the owner
+   - trust in the pilot is below `trust_below`, plus those same trait shifts, plus up to 50 more if it has [PTSD](trauma.mdx#ptsd) and hasn't accepted the pilot
+
+   If it isn't unwilling, it flies. It may gain 1 trust for being treated gently (at most once a minute), and any balking or anger is forgotten.
+3. **It gives itself away**. From here on it's unwilling, and that's visible: its personality is revealed, along with any traits set to `it_refuses`.
+4. **Is it cowed?** If the pilot scares it past `fear_needed_to_obey`, or it's just been snapped out of terror, it gives in.
+   It flies, but gains 4 stress, loses 4 trust in the pilot, and the pilot's trauma goes up by 1.
+5. **Traits react** (your actions run here). Each trait's `unwilling_to_fly` actions run, in order.
+6. **The personality reacts** (your actions run here). If no trait has refused yet, the personality's `unwilling_to_fly` actions run.
+7. **The verdict**. Whatever the last refusal action decided happens: a balk, a worked-up balk, or a refusal. If nothing refused, it flies.
 
 A personality with no `unwilling_to_fly` actions skips all of this and always flies. That's exactly how the obedient
 personality works.

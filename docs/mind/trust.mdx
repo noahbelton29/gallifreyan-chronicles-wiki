@@ -3,19 +3,14 @@ title: Trust
 description: How a TARDIS learns to trust someone, how it loses it, and betrayal.
 ---
 
-<div className="infobox">
-  <div className="infobox-title">Trust</div>
-  <table>
-    <tbody>
-      <tr><th>Belongs to</th><td>each person</td></tr>
-      <tr><th>Range</th><td>0 to 100</td></tr>
-      <tr><th>Fades</th><td>never on its own</td></tr>
-      <tr><th>Owner starts at</th><td>50</td></tr>
-      <tr><th>Condition word</th><td><code>trust</code></td></tr>
-      <tr><th>Action</th><td><code>add_trust</code></td></tr>
-    </tbody>
-  </table>
-</div>
+| | |
+|---|---|
+| Belongs to | each person |
+| Range | 0 to 100 |
+| Fades | never on its own |
+| Owner starts at | 50 |
+| Condition word | `trust` |
+| Action | `add_trust` |
 
 **Trust** is how much the TARDIS believes in one particular person. Everyone it meets gets their own number, and unlike
 stress and fear it doesn't drift back by itself. Trust is earned slowly and kept until something takes it away.
@@ -36,15 +31,6 @@ rough first few days.
 
 ## What it does at each level
 
-<Meter
-  zones={[
-    {from: 0, to: 5, label: '', tone: 'danger'},
-    {from: 5, to: 20, label: 'wary', tone: 'hot'},
-    {from: 20, to: 35, label: 'cautious', tone: 'warn'},
-    {from: 35, to: 100, label: 'comfortable', tone: 'calm'},
-  ]}
-  markers={[{at: 40, label: 'forgives'}, {at: 75, label: 'reveals'}]}
-/>
 
 | Trust | Effect |
 |---|---|
@@ -54,7 +40,7 @@ rough first few days.
 | 35 and up | Controls never stick because of trust. |
 | 40 | A betrayed TARDIS forgives at this point. Strokes from people it trusts this much calm it better when it's stressed. |
 | 75 | If this is the owner, it reveals its personality, and all its stress gains are cut by a quarter. |
-| 100 | There's an advancement for this, and you'll have earned it. |
+| 100 | Earns an advancement. |
 
 Being [afraid](fear.mdx) of someone adds another 20% to their chance of a control sticking.
 

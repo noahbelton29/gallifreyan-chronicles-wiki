@@ -1,15 +1,15 @@
 ---
-title: For addon makers
+title: New actions, events and conditions
+sidebar_label: Extending personalities
 ---
 
-<p className="hatnote">This page is for Java mods that build on Gallifreyan Chronicles. If you're making a data pack, you
-don't need any of it.</p>
+> Java addons only. If you're only writing personality files, you don't need this page.
 
-Everything a data pack can use (events, actions and condition words) is backed by a registry you can add to from your
+Everything a personality file can use (events, actions and condition words) is backed by a registry you can add to from your
 own mod. Whatever you add gets the same load-time checks as the built-in pieces, and it shows up in the error messages'
 lists of valid names. So pack makers using your addon get the same help as everyone else.
 
-Register things during mod setup, before data packs load.
+Register them in your addon's `onInitialize`, which runs before data packs load.
 
 ## Adding an action
 
@@ -54,7 +54,7 @@ anywhere, so only do that if it really does.
 | `TAKEOFF` | there's a take-off to refuse (`context.refusal`) |
 
 You can't call an action `if`, `chance`, `pick_one`, `then`, `else` or `weights`, because those are taken by
-[blocks](reactions/logic.md).
+[blocks](../reactions/logic.md).
 
 ## Adding an event
 

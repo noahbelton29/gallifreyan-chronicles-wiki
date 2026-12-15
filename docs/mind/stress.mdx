@@ -3,19 +3,14 @@ title: Stress
 description: What stresses a TARDIS, how fast it calms down, and what happens at each level.
 ---
 
-<div className="infobox">
-  <div className="infobox-title">Stress</div>
-  <table>
-    <tbody>
-      <tr><th>Belongs to</th><td>the whole TARDIS</td></tr>
-      <tr><th>Range</th><td>0 to 100</td></tr>
-      <tr><th>Fades</th><td>1 point every 5 seconds</td></tr>
-      <tr><th>Condition word</th><td><code>stress</code></td></tr>
-      <tr><th>Action</th><td><code>add_stress</code></td></tr>
-      <tr><th>Trait fields</th><td><code>stress.builds_up</code>, <code>stress.calms_down</code></td></tr>
-    </tbody>
-  </table>
-</div>
+| | |
+|---|---|
+| Belongs to | the whole TARDIS |
+| Range | 0 to 100 |
+| Fades | 1 point every 5 seconds |
+| Condition word | `stress` |
+| Action | `add_stress` |
+| Trait fields | `stress.builds_up`, `stress.calms_down` |
 
 **Stress** is how wound up the TARDIS is right now. It's the fastest of the four numbers: it spikes when something goes
 wrong and drains away again within a few minutes. It belongs to the TARDIS as a whole, so everyone aboard feels it.
@@ -25,15 +20,6 @@ Stress is what usually decides whether a TARDIS will fly. It's the main thing
 
 ## What happens at each level
 
-<Meter
-  zones={[
-    {from: 0, to: 30, label: 'calm', tone: 'calm'},
-    {from: 30, to: 60, label: 'uneasy', tone: 'warn'},
-    {from: 60, to: 75, label: 'struggling', tone: 'hot'},
-    {from: 75, to: 100, label: 'panic', tone: 'danger'},
-  ]}
-  markers={[{at: 50, label: 'self-feeding in flight'}, {at: 95, label: 'crash'}]}
-/>
 
 | Stress | What it does |
 |---|---|

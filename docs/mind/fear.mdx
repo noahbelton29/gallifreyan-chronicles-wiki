@@ -3,19 +3,14 @@ title: Fear
 description: The fear ladder from calm to terrified, how fear fades, and why it doesn't for people who hurt it.
 ---
 
-<div className="infobox">
-  <div className="infobox-title">Fear</div>
-  <table>
-    <tbody>
-      <tr><th>Belongs to</th><td>each person</td></tr>
-      <tr><th>Range</th><td>0 to 100</td></tr>
-      <tr><th>Fades</th><td>1 point every 15 seconds</td></tr>
-      <tr><th>Condition words</th><td><code>fear</code>, <code>is_cowed</code></td></tr>
-      <tr><th>Action</th><td><code>add_fear</code></td></tr>
-      <tr><th>Trait field</th><td><code>fear.fades</code></td></tr>
-    </tbody>
-  </table>
-</div>
+| | |
+|---|---|
+| Belongs to | each person |
+| Range | 0 to 100 |
+| Fades | 1 point every 15 seconds |
+| Condition words | `fear`, `is_cowed` |
+| Action | `add_fear` |
+| Trait field | `fear.fades` |
 
 **Fear** is how scared the TARDIS is of one particular person. In practice that almost always means someone who's been
 using the mallet on it. It's the number behind most of the dramatic stuff: flinching, freezing, lashing out at someone
@@ -25,14 +20,6 @@ the moment they walk in.
 
 Fear works as a ladder. Each step adds one new behaviour on top of the last, so they don't all hit at once.
 
-<Meter
-  zones={[
-    {from: 0, to: 10, label: 'calm', tone: 'calm'},
-    {from: 10, to: 30, label: 'uneasy', tone: 'warn'},
-    {from: 30, to: 60, label: 'afraid', tone: 'hot'},
-    {from: 60, to: 100, label: 'terrified', tone: 'danger'},
-  ]}
-/>
 
 | Level | Fear | What changes |
 |---|---|---|

@@ -3,19 +3,14 @@ title: Trauma and PTSD
 description: Lasting damage from the mallet, how it heals, and what happens when it doesn't.
 ---
 
-<div className="infobox">
-  <div className="infobox-title">Trauma</div>
-  <table>
-    <tbody>
-      <tr><th>Belongs to</th><td>the TARDIS, plus a share per person</td></tr>
-      <tr><th>Range</th><td>0 to 100</td></tr>
-      <tr><th>Fades</th><td>1 point every 10 minutes</td></tr>
-      <tr><th>At 80</th><td>PTSD</td></tr>
-      <tr><th>Condition word</th><td><code>trauma</code></td></tr>
-      <tr><th>Trait field</th><td><code>trauma_taken</code></td></tr>
-    </tbody>
-  </table>
-</div>
+| | |
+|---|---|
+| Belongs to | the TARDIS, plus a share per person |
+| Range | 0 to 100 |
+| Fades | 1 point every 10 minutes |
+| At 80 | PTSD |
+| Condition word | `trauma` |
+| Trait field | `trauma_taken` |
 
 **Trauma** is the lasting damage. Stress and fear wear off over minutes, but trauma takes hours, and enough of it changes
 the TARDIS for good.
@@ -61,23 +56,13 @@ that's left. After about 75 calm landings it's 90% recovered, and it tells its o
 
 While it's strong:
 
-<Steps>
-  <Step title="Everything stresses it more">
-    Every stress gain is up to 30% bigger.
-  </Step>
-  <Step title="It decides who it lets in">
-    Once a day, for each person, it decides whether it accepts them. Anyone who has hurt or betrayed it is never accepted.
-    For everyone else the chance is 25%, plus up to 50% as it recovers, plus up to 25% for how much it trusts them.
-  </Step>
-  <Step title="It's harder on people it hasn't accepted">
-    Its <code>trust_below</code> line goes up by as much as 50 for them, so it's far more likely to refuse them. When they
-    walk in it can get a fright even if it isn't afraid of them, and it's wary of their strokes.
-  </Step>
-  <Step title="Fear and comfort both work differently">
-    Fear of anyone who hurt it can't fade below 30 (60% of 50). Peace offerings are only half as effective. When someone
-    it fears walks in, it's 15% worse.
-  </Step>
-</Steps>
+1. **Everything stresses it more**. Every stress gain is up to 30% bigger.
+2. **It decides who it lets in**. Once a day, for each person, it decides whether it accepts them. Anyone who has hurt or betrayed it is never accepted.
+   For everyone else the chance is 25%, plus up to 50% as it recovers, plus up to 25% for how much it trusts them.
+3. **It's harder on people it hasn't accepted**. Its `trust_below` line goes up by as much as 50 for them, so it's far more likely to refuse them. When they
+   walk in it can get a fright even if it isn't afraid of them, and it's wary of their strokes.
+4. **Fear and comfort both work differently**. Fear of anyone who hurt it can't fade below 30 (60% of 50). Peace offerings are only half as effective. When someone
+   it fears walks in, it's 15% worse.
 
 When it does accept someone, it tells them the first time they come aboard.
 

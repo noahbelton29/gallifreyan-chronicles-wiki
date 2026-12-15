@@ -3,15 +3,14 @@ title: unwilling_to_fly
 description: Fires when someone tries to take off and the TARDIS doesn't want to go.
 ---
 
-<EventInfo
-  name="unwilling_to_fly"
-  fires="the take-off lever is pulled and it's unwilling"
-  you="the pilot (who, but not where)"
-  numbers="none"
-  cooldown="none, every pull"
-  refuse="yes: balk, refuse, fight"
-  builtin="submissive, defensive, aggressive"
-/>
+| | |
+|---|---|
+| Fires when | the take-off lever is pulled and it's unwilling |
+| "You" is | the pilot (who, but not where) |
+| Extra numbers | none |
+| Cooldown | none, every pull |
+| Can stop a take-off | yes: balk, refuse, fight |
+| Used by | submissive, defensive, aggressive |
 
 `unwilling_to_fly` is the event that decides whether the TARDIS goes. It's the only event that can stop a flight, and
 the one players will meet most often.
@@ -36,17 +35,9 @@ By the time your actions run:
 
 ## The order
 
-<Steps>
-  <Step title="Each trait, in order" yours>
-    Each trait's actions run. Once one of them refuses, the rest still run, but it's decided.
-  </Step>
-  <Step title="The personality" yours>
-    Only if no trait has refused.
-  </Step>
-  <Step title="The verdict">
-    The last refusal action wins. If none of them refused, it flies.
-  </Step>
-</Steps>
+1. **Each trait, in order** (your actions run here). Each trait's actions run. Once one of them refuses, the rest still run, but it's decided.
+2. **The personality** (your actions run here). Only if no trait has refused.
+3. **The verdict**. The last refusal action wins. If none of them refused, it flies.
 
 ## What you can use
 

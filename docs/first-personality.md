@@ -6,15 +6,16 @@ This page walks through making a small personality from scratch. By the end you'
 stressed, flinches when it sees the mallet, and gives you a little shock if you hit it. It doesn't assume you've made a
 data pack before.
 
-## 1. Make the data pack
+## 1. Make the addon
 
-Find your world's folder (from the world list, pick the world, *Edit*, then *Open World Folder*) and go into
-`datapacks`. Make a new folder there for your pack. I'll call mine `moody_tardis`, but it can be anything.
+On the title screen, open **Addons** and click **Open Addons Folder**. Make a new folder there for your addon. I'll call
+mine `moody_tardis`, but it can be anything.
 
 Inside it, make this layout:
 
 ```text
 moody_tardis/
+├── addon.json
 ├── pack.mcmeta
 └── data/
     └── moody/
@@ -26,20 +27,34 @@ moody_tardis/
 letters, numbers and underscores. The file name (`sulky`) becomes the personality's name, so your personality's full id
 ends up as `moody:sulky`.
 
-`pack.mcmeta` tells Minecraft this folder is a data pack. For Minecraft 26.4 it looks like this:
+`addon.json` names the addon:
+
+```json title="addon.json"
+{
+  "id": "moody_tardis",
+  "name": "Moody TARDIS",
+  "version": "1.0.0",
+  "requires": {
+    "gallifreyan_chronicles": ">=0.1.0"
+  }
+}
+```
+
+`pack.mcmeta` tells Minecraft this folder is a pack. For Minecraft 26.4 it looks like this:
 
 ```json title="pack.mcmeta"
 {
   "pack": {
     "description": "A moodier TARDIS",
-    "min_format": 129,
+    "min_format": 104,
     "max_format": 129
   }
 }
 ```
 
-If you're on a different Minecraft version the number will be different. The game will complain in the pack list if
-it's wrong, which is an easy fix.
+[addon.json](addon-json.md) and [Data addons](data-addons.md) explain both files in full.
+
+Restart the game, or reopen the Addons screen, and check `Moody TARDIS` is listed and switched on.
 
 ## 2. Write the personality
 
