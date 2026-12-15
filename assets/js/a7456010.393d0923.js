@@ -1,1 +1,0 @@
-"use strict";(Array.isArray(self.webpackChunkgallifreyan_chronicles_wiki)?self.webpackChunkgallifreyan_chronicles_wiki:self.webpackChunkgallifreyan_chronicles_wiki=[]).push([[235],{8552(e){e.exports=JSON.parse('{"name":"docusaurus-plugin-content-pages","id":"default"}')}}]);
