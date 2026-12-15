@@ -1,0 +1,159 @@
+:root {
+  --ifm-color-primary: #3366cc;
+  --ifm-color-primary-dark: #2a5bbf;
+  --ifm-color-primary-darker: #2856b4;
+  --ifm-color-primary-darkest: #214794;
+  --ifm-color-primary-light: #4775d1;
+  --ifm-color-primary-lighter: #527dd4;
+  --ifm-color-primary-lightest: #7393dc;
+  --ifm-link-color: #3366cc;
+  --ifm-link-hover-decoration: underline;
+  --ifm-font-family-base: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --ifm-heading-font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+  --ifm-font-size-base: 15px;
+  --ifm-line-height-base: 1.65;
+  --ifm-background-color: #ffffff;
+  --ifm-navbar-background-color: #f8f9fa;
+  --ifm-navbar-shadow: none;
+  --ifm-toc-border-color: #c8ccd1;
+  --ifm-code-font-size: 90%;
+  --ifm-code-background: #f8f9fa;
+  --ifm-table-border-color: #a2a9b1;
+  --ifm-table-head-background: #eaecf0;
+  --ifm-table-stripe-background: transparent;
+  --ifm-global-radius: 2px;
+  --wiki-rule: #a2a9b1;
+  --wiki-box: #f8f9fa;
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #88a3e8;
+  --ifm-link-color: #88a3e8;
+  --ifm-background-color: #101418;
+  --ifm-navbar-background-color: #1b1f24;
+  --ifm-code-background: #1f242a;
+  --ifm-table-head-background: #262c33;
+  --ifm-table-border-color: #54595d;
+  --wiki-rule: #54595d;
+  --wiki-box: #1b1f24;
+}
+
+.navbar {
+  border-bottom: 1px solid var(--wiki-rule);
+}
+
+.navbar__title {
+  font-family: var(--ifm-heading-font-family);
+  font-weight: normal;
+  font-size: 1.3rem;
+}
+
+.markdown h1,
+.markdown h2 {
+  font-family: var(--ifm-heading-font-family);
+  font-weight: normal;
+  border-bottom: 1px solid var(--wiki-rule);
+  padding-bottom: 0.2rem;
+}
+
+.markdown h1 {
+  font-size: 2rem;
+  margin-bottom: 0.4rem;
+}
+
+.markdown h2 {
+  font-size: 1.5rem;
+  margin-top: 2rem;
+}
+
+.markdown h3 {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.markdown a {
+  text-decoration: none;
+}
+
+.markdown a:hover {
+  text-decoration: underline;
+}
+
+.markdown table {
+  display: table;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.markdown table th {
+  text-align: left;
+}
+
+.markdown blockquote {
+  border-left: 3px solid var(--wiki-rule);
+  color: inherit;
+  font-style: italic;
+}
+
+.theme-doc-sidebar-container {
+  background: var(--wiki-box);
+  border-right: 1px solid var(--wiki-rule) !important;
+}
+
+.menu__link {
+  font-size: 0.9rem;
+}
+
+.infobox {
+  float: right;
+  clear: right;
+  width: 20rem;
+  margin: 0 0 1rem 1.4rem;
+  border: 1px solid var(--wiki-rule);
+  background: var(--wiki-box);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.infobox caption,
+.infobox .infobox-title {
+  font-family: var(--ifm-heading-font-family);
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-align: center;
+  padding: 0.4rem;
+}
+
+.infobox table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border: none;
+  font-size: inherit;
+}
+
+.infobox th,
+.infobox td {
+  border: none;
+  padding: 0.25rem 0.5rem;
+  vertical-align: top;
+}
+
+.infobox th {
+  width: 40%;
+}
+
+.hatnote {
+  font-style: italic;
+  padding-left: 1.6rem;
+  margin-bottom: 0.8rem;
+  opacity: 0.85;
+}
+
+@media (max-width: 996px) {
+  .infobox {
+    float: none;
+    width: 100%;
+    margin: 0 0 1rem 0;
+  }
+}

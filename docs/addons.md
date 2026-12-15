@@ -1,0 +1,85 @@
+---
+title: For addon makers
+---
+
+<p className="hatnote">This page is for Java mods that build on Gallifreyan Chronicles. If you're making a data pack, you
+don't need any of it.</p>
+
+Everything a data pack can use (events, actions and condition words) is backed by a registry you can add to from your
+own mod. Whatever you add gets the same load-time checks as the built-in pieces, and it shows up in the error messages'
+lists of valid names. So pack makers using your addon get the same help as everyone else.
+
+Register things during mod setup, before data packs load.
+
+## Adding an action
+
+An action is a record that implements `MindAction`, with a `MapCodec` for its settings:
+
+```java
+public record Explode(float power) implements MindAction {
+    public static final MapCodec<Explode> CODEC =
+            Codec.FLOAT.optionalFieldOf("power", 2f).xmap(Explode::new, Explode::power);
+
+    @Override
+    public String type() {
+        return "myaddon:explode";
+    }
+
+    @Override
+    public Set<MindNeed> needs() {
+        return Set.of();
+    }
+
+    @Override
+    public void run(MindContext context) {
+        context.here((level, pos) -> level.explode(null, pos.x, pos.y, pos.z, power, Level.ExplosionInteraction.NONE));
+    }
+}
+```
+
+```java
+MindActions.register("myaddon:explode", Explode.CODEC);
+```
+
+`needs()` says what the action needs from the event. If it uses `context.player`, return `Set.of(MindNeed.PLAYER)`, and
+the mod won't let anyone put it in an event that doesn't have a player. Leaving `needs()` out means the action works
+anywhere, so only do that if it really does.
+
+| MindNeed | Means |
+|---|---|
+| `PERSON` | someone it has feelings about (`context.who()`) |
+| `PLAYER` | a player who is there (`context.player`) |
+| `SEVERITY` | `context.severity` is set |
+| `PROGRESS` | `context.progress` is set |
+| `TAKEOFF` | there's a take-off to refuse (`context.refusal`) |
+
+You can't call an action `if`, `chance`, `pick_one`, `then`, `else` or `weights`, because those are taken by
+[blocks](logic).
+
+## Adding an event
+
+```java
+MindEvents.register("myaddon:sees_a_dalek", MindNeed.PLAYER);
+```
+
+List everything the event gives. `PLAYER` counts as `PERSON` too, so you don't need both. Then fire it when it
+happens:
+
+```java
+MindContext context = new MindContext(tardis, level, player, position);
+TardisMinds.fire("myaddon:sees_a_dalek", context);
+```
+
+The personality's actions run first, then each trait's.
+
+## Adding condition words
+
+Numbers and yes/no words are registered separately, so the type checking knows which is which:
+
+```java
+MindCondition.number("dalek_count", MindNeed.PLAYER, context -> countDaleks(context.player));
+MindCondition.flag("near_skaro", null, context -> isNearSkaro(context.tardis));
+```
+
+The second argument is what the word needs from the event, or `null` if it works anywhere. A word that needs something
+can only be used in events that give it.
