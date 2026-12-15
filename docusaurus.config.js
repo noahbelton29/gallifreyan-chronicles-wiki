@@ -44,10 +44,9 @@ const config = {
     navbar: {
       logo: {alt: 'Gallifreyan Chronicles', src: 'img/logo.png'},
       items: [
-        {type: 'doc', docId: 'intro', label: 'Addons', position: 'left'},
-        {type: 'doc', docId: 'data-addons', label: 'Data addons', position: 'left'},
-        {type: 'doc', docId: 'java/getting-started', label: 'Java addons', position: 'left'},
-        {type: 'doc', docId: 'content/personalities', label: 'Personalities', position: 'left'},
+        {type: 'doc', docId: 'intro', label: 'Start here', position: 'left'},
+        {type: 'doc', docId: 'basics', label: 'The basics', position: 'left'},
+        {type: 'doc', docId: 'content/index', label: 'Things you can add', position: 'left'},
         {href: 'https://github.com/noahbelton29/gallifreyan-chronicles-wiki', label: 'GitHub', position: 'right'},
       ],
     },

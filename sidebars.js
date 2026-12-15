@@ -1,32 +1,31 @@
 const sidebars = {
   wiki: [
-    'intro',
-    'addon-json',
-    'installing',
-    'data-addons',
     {
       type: 'category',
-      label: 'Java addons',
-      items: ['java/getting-started', 'java/api', 'java/client', 'java/mind'],
+      label: 'Getting started',
+      collapsible: false,
+      items: ['intro', 'basics', 'first-personality', 'installing', 'troubleshooting'],
     },
     {
       type: 'category',
-      label: 'What you can add',
+      label: 'Things you can add',
+      collapsed: false,
+      link: {type: 'doc', id: 'content/index'},
       items: [
-        'content/personalities',
         'content/explorer-notes',
-        'content/interiors',
-        'content/console-and-door-variants',
         'content/fades',
+        'content/personalities',
+        'content/console-and-door-variants',
         'content/skies',
+        'content/interiors',
         'content/daleks',
       ],
     },
     {
       type: 'category',
-      label: 'TARDIS personalities',
+      label: 'Personalities in depth',
+      collapsed: true,
       items: [
-        'first-personality',
         {
           type: 'category',
           label: 'How a TARDIS thinks',
@@ -55,7 +54,20 @@ const sidebars = {
         'examples',
       ],
     },
-    'troubleshooting',
+    {
+      type: 'category',
+      label: 'Advanced',
+      collapsed: true,
+      items: [
+        'data-addons',
+        'addon-json',
+        {
+          type: 'category',
+          label: 'Java addons',
+          items: ['java/getting-started', 'java/api', 'java/client', 'java/mind'],
+        },
+      ],
+    },
   ],
 };
 

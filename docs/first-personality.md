@@ -1,10 +1,12 @@
 ---
-title: Your first personality
+title: Your first addon
 ---
 
-This page walks through making a small personality from scratch. By the end you'll have a TARDIS that sulks when it's
-stressed, flinches when it sees the mallet, and gives you a little shock if you hit it. It doesn't assume you've made a
-data pack before.
+This page walks through making a small addon from scratch: one TARDIS personality. By the end you'll have a TARDIS that
+sulks when it's stressed, flinches when it sees the mallet, and gives you a little shock if you hit it.
+
+It doesn't assume you've made a data pack before, but read [The basics](basics.md) first if JSON or namespaces are new
+to you.
 
 ## 1. Make the addon
 
@@ -142,7 +144,8 @@ Stand in your TARDIS and get its id:
 /gc id
 ```
 
-Then force the personality onto it, and crank its stress up to test:
+Then force the personality onto it, and crank its stress up to test. These need cheats on (see
+[Commands](basics.md#commands)):
 
 ```text
 /gc tardis <id> data mind personality example_addon:example_personality
@@ -178,6 +181,8 @@ They're all on [Ifs, chances and random picks](reactions/logic.md), and the list
 
 ## Where next
 
+- [Things you can add](content/index.md) lists the other kinds of addon content.
+- [How a TARDIS thinks](mind/overview.mdx) explains stress, trust and fear, so your reactions make sense.
 - [Events](events/index.mdx) has everything a TARDIS can react to.
 - [Actions](reactions/actions.md) has everything it can do about it.
 - [Examples](examples.md) has a few complete personalities to pull apart.

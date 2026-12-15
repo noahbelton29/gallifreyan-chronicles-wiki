@@ -1,5 +1,6 @@
 ---
-title: Data addons
+title: Making a data addon
+sidebar_label: Data addon details
 ---
 
 A data addon is a data pack with an `addon.json`. It can hold data files (`data/`) and resource files (`assets/`)
