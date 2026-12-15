@@ -157,6 +157,18 @@ Now try taking off. The lever should snap back. Hit the console with the mallet 
 `/gc tardis <id> mind inspect` shows what the mind is currently feeling, which helps when something isn't doing what
 you expected.
 
+When it gets discovered, the pop-up shows "Example Personality" with no description. To give it a proper name, add a
+language file:
+
+```json title="assets/example_addon/lang/en_us.json"
+{
+  "discovery.example_addon.personality.example_personality": "Grumpy",
+  "discovery.example_addon.personality.example_personality.desc": "Sulks when it's stressed. Don't hit it."
+}
+```
+
+That goes in `example_addon/assets/example_addon/lang/`, next to the `data` folder. Press F3 and T to reload it.
+
 ## 5. Make it a bit smarter
 
 Right now it shocks *everyone* who hits it. Maybe it shouldn't shock its owner. That's what `if` is for:

@@ -23,6 +23,10 @@ Trait files go in `data/<namespace>/tardis_trait/`.
 }
 ```
 
+The name and description shown when it's discovered go in a lang file, under
+`discovery.<namespace>.trait.<name>` and `discovery.<namespace>.trait.<name>.desc`. See
+[Name and description](personality-file.md#name-and-description).
+
 ## Multipliers
 
 Most trait numbers are **multipliers**. `1` means no change, `1.5` means 50% more, `0.5` means half. Leave a field out

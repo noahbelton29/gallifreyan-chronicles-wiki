@@ -104,6 +104,23 @@ Each event's actions run in order, top to bottom. If the TARDIS has [traits](tra
 the personality's actions run first and then each trait's, except for `unwilling_to_fly`, which runs the other way round
 (see [Events](../events/unwilling-to-fly.mdx)).
 
+## Name and description
+
+The name and description players see, on the discovery pop-up and the monitor, come from a language file in your
+addon's `assets/`:
+
+```json title="assets/example_addon/lang/en_us.json"
+{
+  "discovery.example_addon.personality.example_personality": "Grumpy",
+  "discovery.example_addon.personality.example_personality.desc": "Doesn't like being rushed. Let it calm down before you fly."
+}
+```
+
+Traits work the same way with `trait` instead of `personality`, for example
+`discovery.example_addon.trait.example_short_fuse`.
+
+Without these, the name is made from the file name (`Example Personality`) and there's no description.
+
 ## id
 
 You'll see `id` listed as a valid field in error messages. Leave it out. The mod fills it in from the file name.
