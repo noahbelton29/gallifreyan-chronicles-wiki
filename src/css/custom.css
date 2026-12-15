@@ -138,3 +138,88 @@ code {
   background: transparent;
   font-size: 0.85rem;
 }
+
+.dyslexic-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ifm-navbar-link-color);
+  text-align: left;
+  width: auto;
+}
+
+.dyslexic-on {
+  display: none;
+}
+
+html[data-dyslexic='1'] .dyslexic-on {
+  display: inline;
+}
+
+html[data-dyslexic='1'] .dyslexic-off {
+  display: none;
+}
+
+html[data-dyslexic='1'] .dyslexic-toggle {
+  color: var(--ifm-color-primary);
+}
+
+html[data-dyslexic='1'] {
+  --ifm-font-family-base: 'OpenDyslexic', 'Verdana', sans-serif;
+  --ifm-heading-font-family: 'OpenDyslexic', 'Verdana', sans-serif;
+  --ifm-font-size-base: 16px;
+  --ifm-line-height-base: 1.9;
+  --ifm-background-color: #fbf7ec;
+  --ifm-background-surface-color: #fbf7ec;
+  --ifm-font-color-base: #222222;
+  --ifm-code-background: #efe9d8;
+  --ifm-table-head-background: #efe9d8;
+}
+
+html[data-dyslexic='1'][data-theme='dark'] {
+  --ifm-background-color: #1c1b18;
+  --ifm-background-surface-color: #1c1b18;
+  --ifm-font-color-base: #e6e1d3;
+  --ifm-code-background: #2a2823;
+  --ifm-table-head-background: #2a2823;
+}
+
+html[data-dyslexic='1'] .markdown {
+  word-spacing: 0.1em;
+  max-width: 70ch;
+}
+
+html[data-dyslexic='1'] .markdown p,
+html[data-dyslexic='1'] .markdown li {
+  margin-bottom: 1em;
+  text-align: left;
+}
+
+html[data-dyslexic='1'] .markdown em,
+html[data-dyslexic='1'] .markdown i {
+  font-style: normal;
+  font-weight: 700;
+}
+
+html[data-dyslexic='1'] .markdown pre,
+html[data-dyslexic='1'] .markdown pre code {
+  word-spacing: 0;
+  line-height: 1.7;
+}
+
+html[data-dyslexic='1'] .markdown table {
+  display: block;
+  overflow-x: auto;
+}
+
+html[data-dyslexic='1'] .markdown td,
+html[data-dyslexic='1'] .markdown th {
+  padding: 0.6rem 0.8rem;
+}
+
+html[data-dyslexic='1'] .menu__link,
+html[data-dyslexic='1'] .table-of-contents__link {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}

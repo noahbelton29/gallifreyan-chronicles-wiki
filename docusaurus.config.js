@@ -16,6 +16,14 @@ const config = {
       onBrokenMarkdownLinks: 'throw',
     },
   },
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: {},
+      innerHTML:
+        "try{var q=new URLSearchParams(location.search).get('dyslexic');if(q==='1'||q==='0')localStorage.setItem('gc-dyslexic',q);if(localStorage.getItem('gc-dyslexic')==='1')document.documentElement.setAttribute('data-dyslexic','1')}catch(e){}",
+    },
+  ],
   i18n: {
     defaultLocale: 'en-GB',
     locales: ['en-GB'],
@@ -47,6 +55,7 @@ const config = {
         {type: 'doc', docId: 'intro', label: 'Start here', position: 'left'},
         {type: 'doc', docId: 'basics', label: 'The basics', position: 'left'},
         {type: 'doc', docId: 'content/index', label: 'Things you can add', position: 'left'},
+        {type: 'custom-dyslexicToggle', position: 'right'},
         {href: 'https://github.com/noahbelton29/gallifreyan-chronicles-wiki', label: 'GitHub', position: 'right'},
       ],
     },
