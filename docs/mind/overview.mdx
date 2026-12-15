@@ -4,63 +4,56 @@ sidebar_label: At a glance
 description: The four numbers every TARDIS keeps, how they move, and how they turn into behaviour.
 ---
 
-Most reactions happen because one of these numbers changed, and most conditions check them.
+Each TARDIS keeps four numbers: stress, trust, fear and trauma. On top of those it has a personality, some traits, and
+it remembers everyone it's met. Pretty much every condition you write checks one of the four numbers.
 
-A TARDIS mind is four numbers, a personality, a handful of traits, and a memory of everyone it has met.
-
-| | Belongs to | Range | Goes back down by itself? |
+| | Kept for | Range | Drops on its own? |
 |---|---|---|---|
-| [**Stress**](stress.mdx) | the whole TARDIS | 0 to 100 | yes, fast: about 12 points a minute |
-| [**Trust**](trust.mdx) | each person separately | 0 to 100 | no, it only moves when something happens |
-| [**Fear**](fear.mdx) | each person separately | 0 to 100 | yes, slowly: about 4 points a minute |
-| [**Trauma**](trauma.mdx) | the whole TARDIS, *and* each person | 0 to 100 | yes, very slowly: about 6 points an hour |
+| [Stress](stress.mdx) | the whole TARDIS | 0 to 100 | yes, about 12 a minute |
+| [Trust](trust.mdx) | each person | 0 to 100 | no |
+| [Fear](fear.mdx) | each person | 0 to 100 | yes, about 4 a minute |
+| [Trauma](trauma.mdx) | the TARDIS, plus a share per person | 0 to 100 | yes, about 6 an hour |
 
-The split matters. If you hit a TARDIS with the mallet, its **stress** goes up for everyone aboard. It gets jumpy with
-your friends too, but its **fear** and lost **trust** are only about *you*. Your friend can still fly it happily while
-it flinches every time you pick the mallet up.
+Stress is shared and fear isn't, which trips people up. Say you whack it with the mallet. Stress goes up, so it's
+jumpy with everyone on board for a bit, but the fear and the lost trust are only about you. Your mate can fly it fine
+while it flinches every time you pick the mallet up.
 
-## Personality, traits and the roll
+## The roll
 
-When a TARDIS's mind is first needed (usually the first time anyone does anything to it), it rolls:
+The first time anything touches a TARDIS's mind, it rolls:
 
-- **one personality**, weighted by each personality's [`how_common`](../files/personality-file.md#how_common)
-- **one to three traits**: one 30% of the time, two 50%, three 20%. They're weighted by their own `how_common`, and
-  anything that [clashes](../files/traits.md#other-fields) with the personality or with a trait it already has is skipped.
-- **disabilities**: each TARDIS has a 15% chance of being dyslexic. [PTSD](trauma.mdx#ptsd) can't be rolled. A TARDIS
-  only gets it by being abused.
+- a personality, weighted by [`how_common`](../files/personality-file.md#how_common)
+- 1 to 3 traits (1 trait 30% of the time, 2 traits 50%, 3 traits 20%), also weighted by `how_common`. Anything that
+  [clashes](../files/traits.md#other-fields) with the personality or with a trait it already picked gets skipped.
+- a 15% chance of dyslexia. [PTSD](trauma.mdx#ptsd) is never rolled, you only get it by abusing the thing.
 
-The roll comes from the TARDIS's id, so the same TARDIS always rolls the same mind. The personality and traits are
-saved after that. Adding new personalities to a pack later won't change TARDISes that already exist.
+The roll uses the TARDIS's id as the seed, so it comes out the same every time, and after that it's saved. So if you
+add a personality to your addon later, TARDISes that already exist keep the one they rolled. Make a new one to test it.
 
-None of it is visible to start with. Players [discover](discovery.md) the personality and each trait by watching how the
-TARDIS behaves.
+Players can't see any of this at first. They [find it out](discovery.md) from how the TARDIS acts.
 
-## How numbers turn into behaviour
+## What the numbers do without you
 
-Most of what a TARDIS does isn't scripted at all. It falls out of where the numbers sit. Your reactions add the
-personality on top.
+A lot happens with no reaction written at all, just from where the numbers are:
 
-- [Stress past 60](stress.mdx): The console creaks and groans in flight. Past 75 it throws sparks, and at 95 in the vortex it crash-lands.
-- [Trust under 35](trust.mdx): Controls start sticking for that person. Under 5, nothing moves for them at all.
-- [Fear past 30](fear.mdx): It flinches at the mallet and controls stick more. Past 60 it freezes completely.
-- [Trauma past 80](trauma.mdx): It develops PTSD, and the whole mind gets harder to calm down.
+- [stress](stress.mdx) over 60: creaking and groaning in flight. Over 75 it sparks. Hit 95 in the vortex and it
+  crash-lands.
+- [trust](trust.mdx) under 35: controls stick for that person. Under 5 they don't move at all.
+- [fear](fear.mdx) over 30: flinches at the mallet, controls stick more. Over 60 it freezes up.
+- [trauma](trauma.mdx) over 80: PTSD, and everything gets harder to calm down.
 
-Your personality decides the rest: where its limits are, how hard the mallet hits it, and what it *does* when an
-[event](../events/index.mdx) fires.
+Your personality sets the limits, how much the mallet hurts it, and what happens on each [event](../events/index.mdx).
 
 ## Time
 
-Every mind clock runs on the overworld's game time. That means:
+The timers run on overworld game time, not real time. So nothing fades while the server's off, and `/time set` does
+nothing to them because it only changes the time of day. A TARDIS in an unloaded chunk still calms down. Stress is
+worked out from when it last changed rather than ticked every tick.
 
-- nothing fades while the server is off
-- `/time set` doesn't change anything (it sets the time of day, not the game time)
-- a TARDIS sitting in an unloaded chunk still calms down. Its stress is worked out from when it was last changed, not
-  ticked along.
+## Checking it in game
 
-## Seeing it all
+Use `/gc tardis <id> mind inspect` while testing. It prints the personality, traits, stress, trauma, and trust and fear
+for everyone it knows.
 
-`/gc tardis <id> mind inspect` prints the whole mind: personality, traits, stress, trauma, and trust and fear for every
-person it knows. Keep it open while you test. It's much faster than guessing.
-
-`/gc tardis <id> data mind ...` lets you set any of those numbers directly, which is handy for testing a reaction at
-exactly the stress you want.
+`/gc tardis <id> data mind ...` sets the numbers directly. I use it to put stress at an exact value and check a
+reaction fires.
