@@ -13,24 +13,24 @@ A variant reuses an existing console or door model with a different texture. You
 
 :::caution
 
-Variants are stored by file name alone, without the namespace. A `rust_console.json` in two different addons, or one
+Variants are stored by file name alone, without the namespace. A `example_console.json` in two different addons, or one
 with the same name as a built-in variant, would clash. Start your file names with your addon id, like
-`tardis_extras_rust_console.json`.
+`example_addon_console.json`.
 
 :::
 
 ## Console variants
 
-```json title="data/tardis_extras/tardis_console_variant/tardis_extras_rust_console.json"
+```json title="data/example_addon/tardis_console_variant/example_addon_console.json"
 {
   "parent": "gallifreyan_chronicles:brachacki_console",
-  "texture": "tardis_extras:rust_console",
+  "texture": "example_addon:example_console",
   "sort_order": 10
 }
 ```
 
 ```
-assets/tardis_extras/textures/block_entity/rust_console.png
+assets/example_addon/textures/block_entity/example_console.png
 ```
 
 | Field | Required | Notes |
@@ -82,10 +82,10 @@ A variant whose `parent` isn't loaded is logged and can't be used.
 
 A door variant retextures the doors of an exterior model, or the interior doors.
 
-```json title="data/tardis_extras/tardis_door_variant/tardis_extras_rust_doors.json"
+```json title="data/example_addon/tardis_door_variant/example_addon_doors.json"
 {
   "parent": "gallifreyan_chronicles:brachacki_doors",
-  "texture": "tardis_extras:rust_doors",
+  "texture": "example_addon:example_doors",
   "open_sound": "gallifreyan_chronicles:hartnell_door",
   "close_sound": "gallifreyan_chronicles:hartnell_door"
 }

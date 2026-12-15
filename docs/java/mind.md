@@ -16,13 +16,13 @@ Register them in your addon's `onInitialize`, which runs before data packs load.
 An action is a record that implements `MindAction`, with a `MapCodec` for its settings:
 
 ```java
-public record Explode(float power) implements MindAction {
-    public static final MapCodec<Explode> CODEC =
-            Codec.FLOAT.optionalFieldOf("power", 2f).xmap(Explode::new, Explode::power);
+public record ExampleAction(float power) implements MindAction {
+    public static final MapCodec<ExampleAction> CODEC =
+            Codec.FLOAT.optionalFieldOf("power", 2f).xmap(ExampleAction::new, ExampleAction::power);
 
     @Override
     public String type() {
-        return "myaddon:explode";
+        return "example_addon:example_action";
     }
 
     @Override
@@ -38,7 +38,7 @@ public record Explode(float power) implements MindAction {
 ```
 
 ```java
-MindActions.register("myaddon:explode", Explode.CODEC);
+MindActions.register("example_addon:example_action", ExampleAction.CODEC);
 ```
 
 `needs()` says what the action needs from the event. If it uses `context.player`, return `Set.of(MindNeed.PLAYER)`, and
@@ -59,7 +59,7 @@ You can't call an action `if`, `chance`, `pick_one`, `then`, `else` or `weights`
 ## Adding an event
 
 ```java
-MindEvents.register("myaddon:sees_a_dalek", MindNeed.PLAYER);
+MindEvents.register("example_addon:example_event", MindNeed.PLAYER);
 ```
 
 List everything the event gives. `PLAYER` counts as `PERSON` too, so you don't need both. Then fire it when it
@@ -67,7 +67,7 @@ happens:
 
 ```java
 MindContext context = new MindContext(tardis, level, player, position);
-TardisMinds.fire("myaddon:sees_a_dalek", context);
+TardisMinds.fire("example_addon:example_event", context);
 ```
 
 The personality's actions run first, then each trait's.
@@ -77,7 +77,7 @@ The personality's actions run first, then each trait's.
 Numbers and yes/no words are registered separately, so the type checking knows which is which:
 
 ```java
-MindCondition.number("dalek_count", MindNeed.PLAYER, context -> countDaleks(context.player));
+MindCondition.number("example_count", MindNeed.PLAYER, context -> countDaleks(context.player));
 MindCondition.flag("near_skaro", null, context -> isNearSkaro(context.tardis));
 ```
 

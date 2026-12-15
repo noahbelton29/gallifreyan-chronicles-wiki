@@ -13,7 +13,7 @@ also find `latest.log` in the `logs` folder of your game directory. Search it fo
 this:
 
 ```text
-Couldn't parse data file 'moody:sulky' from 'moody:tardis_personality/sulky.json':
+Couldn't parse data file 'example_addon:example_personality' from 'example_addon:tardis_personality/example_personality.json':
 'add_stress' doesn't have "amout". Its settings are "amount", and any action can have "if" and "chance"
 ```
 

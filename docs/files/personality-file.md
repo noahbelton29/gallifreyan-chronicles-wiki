@@ -23,7 +23,7 @@ loads instead of being silently ignored.
 ```
 
 Files go in `data/<namespace>/tardis_personality/`. The id is the namespace plus the file name, so
-`data/moody/tardis_personality/sulky.json` is `moody:sulky`.
+`data/example_addon/tardis_personality/example_personality.json` is `example_addon:example_personality`.
 
 ## how_common
 

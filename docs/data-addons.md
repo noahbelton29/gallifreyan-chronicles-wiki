@@ -8,26 +8,26 @@ together, and the mod loads both.
 ## Layout
 
 ```
-tardis_extras.zip
+example_addon.zip
 ├── addon.json
 ├── pack.mcmeta
 ├── icon.png
 ├── data/
-│   └── tardis_extras/
+│   └── example_addon/
 │       ├── tardis_personality/
-│       │   └── grumpy.json
+│       │   └── example_personality.json
 │       ├── tardis_console_variant/
-│       │   └── rust_console.json
+│       │   └── example_console.json
 │       └── explorer_note/
 │           └── lore/
-│               └── the_signal.json
+│               └── example_lore.json
 └── assets/
-    └── tardis_extras/
+    └── example_addon/
         ├── lang/
         │   └── en_us.json
         └── textures/
             └── block_entity/
-                └── rust_console.png
+                └── example_console.png
 ```
 
 It can be a zip, or a folder with the same contents. A folder is easier while you're working on it.
@@ -39,7 +39,7 @@ The same file a normal data pack has:
 ```json title="pack.mcmeta"
 {
   "pack": {
-    "description": "TARDIS Extras",
+    "description": "Example Addon",
     "min_format": 104,
     "max_format": 129
   }
@@ -55,8 +55,8 @@ Each file's id is its namespace and its path inside the folder for its type, wit
 
 | File | Id |
 |---|---|
-| `data/tardis_extras/tardis_personality/grumpy.json` | `tardis_extras:grumpy` |
-| `data/tardis_extras/explorer_note/lore/the_signal.json` | `tardis_extras:lore/the_signal` |
+| `data/example_addon/tardis_personality/example_personality.json` | `example_addon:example_personality` |
+| `data/example_addon/explorer_note/lore/example_lore.json` | `example_addon:lore/example_lore` |
 
 Ids are what other files use to point at yours, and what commands like `/gc tardis <id> data fade <fade_type>` take.
 
@@ -77,7 +77,7 @@ Only do this on purpose. Two addons replacing the same file can't both win.
 5. Check the game log after every reload. Files that don't load are logged with the reason, like:
 
 ```
-Couldn't parse data file 'tardis_extras:grumpy' from 'tardis_extras:tardis_personality/grumpy.json': ...
+Couldn't parse data file 'example_addon:example_personality' from 'example_addon:tardis_personality/example_personality.json': ...
 ```
 
 When it's done, zip the *contents* of the folder (not the folder itself), so `addon.json` is at the top of the zip.

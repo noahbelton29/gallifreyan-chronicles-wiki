@@ -13,9 +13,9 @@ a sun, moon or planet that skies can use.
 
 ## Celestial bodies
 
-```json title="data/tardis_extras/celestial_body/red_giant.json"
+```json title="data/example_addon/celestial_body/example_body.json"
 {
-  "texture": "tardis_extras:textures/environment/red_giant.png",
+  "texture": "example_addon:textures/environment/example_body.png",
   "size": 40,
   "color": "#ffd0b0",
   "blend": "additive",
@@ -33,9 +33,9 @@ a sun, moon or planet that skies can use.
 
 ## Dimension skies
 
-```json title="data/tardis_extras/dimension_sky/my_planet.json"
+```json title="data/example_addon/dimension_sky/example_dimension.json"
 {
-  "dimension": "tardis_extras:my_planet",
+  "dimension": "example_addon:example_dimension",
   "sky_color": "#1a0f2e",
   "stars": {
     "count": 3000,
@@ -44,7 +44,7 @@ a sun, moon or planet that skies can use.
     "twinkle": 0.4
   },
   "bodies": [
-    { "body": "tardis_extras:red_giant", "orbit": { "tilt": -20 } },
+    { "body": "example_addon:example_body", "orbit": { "tilt": -20 } },
     { "body": "gallifreyan_chronicles:full_moon", "orbit": { "follows": "moon", "offset": 30 }, "visibility": "night" },
     { "body": "gallifreyan_chronicles:earth", "yaw": 210, "pitch": 30 }
   ]

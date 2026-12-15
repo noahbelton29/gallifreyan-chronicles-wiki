@@ -7,8 +7,8 @@ Addons screen, and to check that the addon can run before it loads it.
 
 ```json title="addon.json"
 {
-  "id": "tardis_extras",
-  "name": "TARDIS Extras",
+  "id": "example_addon",
+  "name": "Example Addon",
   "version": "1.2.0",
   "description": "Two new personalities and a black console.",
   "authors": ["you"],
@@ -34,7 +34,7 @@ Addons screen, and to check that the addon can run before it loads it.
 | `icon` | `icon.png` | path inside the addon. Ignored if it's over 512 KB. |
 | `api` | `1` | the addon API version you built against. See below. |
 | `requires` | none | mods or addons this one needs, each with a version range |
-| `java` | none | Java addons only: `{ "main": "com.example.MyAddon" }` |
+| `java` | none | Java addons only: `{ "main": "com.example.ExampleAddon" }` |
 
 A data addon doesn't strictly need an `addon.json`. A zip or folder with only a `pack.mcmeta` still loads, with its id
 and name taken from the file name. Without one, though, it can't say what it needs, and the Addons screen has nothing to show
@@ -52,7 +52,7 @@ Addons screen then says it needs a newer addon API. Leave it at `1`.
 ```json
 "requires": {
   "gallifreyan_chronicles": ">=0.1.0",
-  "tardis_extras": "^1.2.0",
+  "another_example_addon": "^1.2.0",
   "geckolib": "*"
 }
 ```

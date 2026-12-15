@@ -47,12 +47,12 @@ if (!config.has("enabled")) {
 Items and block items are added to the **GC: Addons** creative tab.
 
 ```java
-Item gem = context.registerItem("gem", Item::new);
+Item item = context.registerItem("example_item", Item::new);
 
-Block crystal = context.registerBlock("crystal",
+Block block = context.registerBlock("example_block",
         properties -> new Block(properties.strength(1.5f).lightLevel(state -> 7)));
 
-SoundEvent hum = context.registerSound("hum");
+SoundEvent sound = context.registerSound("example_sound");
 ```
 
 Registering only makes them exist. Like any mod, you still provide:
@@ -100,8 +100,8 @@ context.onTakeOff(tardis -> context.runLater(tardis.server(), 100, () -> {
 The id has to:
 
 - use only lower-case letters, digits and underscores
-- start with your addon id plus an underscore, with any `.` or `-` in your id turned into `_`. For `my-addon`, ids
-  start with `my_addon_`.
+- start with your addon id plus an underscore, with any `.` or `-` in your id turned into `_`. For `example-addon`, ids
+  start with `example_addon_`.
 - not be taken already
 
 Anything else throws.
@@ -119,9 +119,9 @@ Anything else throws.
 | `playClickSound(entity)` | the click sound |
 
 ```java
-public final class HumControl implements TardisControl {
-    public static final HumControl INSTANCE = new HumControl();
-    public static final MapCodec<HumControl> CODEC = MapCodec.unit(INSTANCE);
+public final class ExampleControl implements TardisControl {
+    public static final ExampleControl INSTANCE = new ExampleControl();
+    public static final MapCodec<ExampleControl> CODEC = MapCodec.unit(INSTANCE);
 
     @Override
     public MapCodec<? extends TardisControl> codec() {
@@ -140,7 +140,7 @@ public final class HumControl implements TardisControl {
 ```
 
 ```java
-context.registerControl("my_addon_hum", HumControl.CODEC, HumControl.INSTANCE);
+context.registerControl("example_addon_control", ExampleControl.CODEC, ExampleControl.INSTANCE);
 ```
 
 The built-in controls in `uk.nbforge.gallifreyan_chronicles.tardis.control` are the best reference for writing your own.

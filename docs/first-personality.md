@@ -9,30 +9,30 @@ data pack before.
 ## 1. Make the addon
 
 On the title screen, open **Addons** and click **Open Addons Folder**. Make a new folder there for your addon. I'll call
-mine `moody_tardis`, but it can be anything.
+mine `example_addon`, but it can be anything.
 
 Inside it, make this layout:
 
 ```text
-moody_tardis/
+example_addon/
 ├── addon.json
 ├── pack.mcmeta
 └── data/
-    └── moody/
+    └── example_addon/
         └── tardis_personality/
-            └── sulky.json
+            └── example_personality.json
 ```
 
-`moody` is your **namespace**. It's just a short lowercase name that keeps your stuff separate from everyone else's. Use
-letters, numbers and underscores. The file name (`sulky`) becomes the personality's name, so your personality's full id
-ends up as `moody:sulky`.
+`example_addon` is your **namespace**. It's just a short lowercase name that keeps your stuff separate from everyone else's. Use
+letters, numbers and underscores. The file name (`example_personality`) becomes the personality's name, so your personality's full id
+ends up as `example_addon:example_personality`.
 
 `addon.json` names the addon:
 
 ```json title="addon.json"
 {
-  "id": "moody_tardis",
-  "name": "Moody TARDIS",
+  "id": "example_addon",
+  "name": "Example Addon",
   "version": "1.0.0",
   "requires": {
     "gallifreyan_chronicles": ">=0.1.0"
@@ -54,13 +54,13 @@ ends up as `moody:sulky`.
 
 [addon.json](addon-json.md) and [Data addons](data-addons.md) explain both files in full.
 
-Restart the game, or reopen the Addons screen, and check `Moody TARDIS` is listed and switched on.
+Restart the game, or reopen the Addons screen, and check `Example Addon` is listed and switched on.
 
 ## 2. Write the personality
 
-Open `sulky.json` and start with this:
+Open `example_personality.json` and start with this:
 
-```json title="data/moody/tardis_personality/sulky.json"
+```json title="data/example_addon/tardis_personality/example_personality.json"
 {
   "how_common": 10,
   "refuses_to_fly_when": { "stress_above": 50 },
@@ -93,7 +93,7 @@ all, means a TARDIS that always flies no matter how it feels.
 
 Let's make it flinch when it sees the mallet, and shock whoever hits it.
 
-```json title="data/moody/tardis_personality/sulky.json"
+```json title="data/example_addon/tardis_personality/example_personality.json"
 {
   "how_common": 10,
   "refuses_to_fly_when": { "stress_above": 50 },
@@ -135,7 +135,7 @@ Back in the game, run:
 If nothing complains in chat, it loaded. If something's wrong, check [When it won't load](troubleshooting.md). The error
 says exactly which line is the problem.
 
-New TARDISes now have a chance of rolling `sulky`, but you don't want to keep making TARDISes until you get lucky.
+New TARDISes now have a chance of rolling `example_personality`, but you don't want to keep making TARDISes until you get lucky.
 Stand in your TARDIS and get its id:
 
 ```text
@@ -145,7 +145,7 @@ Stand in your TARDIS and get its id:
 Then force the personality onto it, and crank its stress up to test:
 
 ```text
-/gc tardis <id> data mind personality moody:sulky
+/gc tardis <id> data mind personality example_addon:example_personality
 /gc tardis <id> data mind stress 80
 ```
 

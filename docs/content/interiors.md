@@ -14,15 +14,15 @@ An interior is a structure file (`.nbt`) plus a small JSON file that names it. P
 ## The files
 
 ```
-data/tardis_extras/tardis_interior/workshop_interior.json
-data/tardis_extras/structure/workshop_interior.nbt
-assets/gallifreyan_chronicles/textures/gui/monitor/interiors/tardis_extras/workshop_interior.png   (optional)
+data/example_addon/tardis_interior/example_interior.json
+data/example_addon/structure/example_interior.nbt
+assets/gallifreyan_chronicles/textures/gui/monitor/interiors/example_addon/example_interior.png   (optional)
 ```
 
-The structure has the same id as the interior: `tardis_extras:workshop_interior` loads
-`data/tardis_extras/structure/workshop_interior.nbt`.
+The structure has the same id as the interior: `example_addon:example_interior` loads
+`data/example_addon/structure/example_interior.nbt`.
 
-```json title="data/tardis_extras/tardis_interior/workshop_interior.json"
+```json title="data/example_addon/tardis_interior/example_interior.json"
 {
   "exterior": "gallifreyan_chronicles:first_doctors_exterior",
   "monitor_case": "brachacki"
@@ -74,6 +74,6 @@ The Interior page shows each interior with a preview image and a name.
 The preview and the name always use the `gallifreyan_chronicles` namespace, wherever your interior lives. The preview
 is cropped to a square.
 
-For `monitor_case`, a plain name like `brachacki` means the mod's own case. Use `tardis_extras:workshop` for one in
-your addon, at `assets/tardis_extras/textures/gui/monitor/case/workshop.png`. The built-in cases are `default`,
+For `monitor_case`, a plain name like `brachacki` means the mod's own case. Use `example_addon:example_case` for one in
+your addon, at `assets/example_addon/textures/gui/monitor/case/example_case.png`. The built-in cases are `default`,
 `brachacki`, `hellbent` and `tuat`.

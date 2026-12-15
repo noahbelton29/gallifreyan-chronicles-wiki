@@ -116,13 +116,13 @@ whatever `message.gallifreyan_chronicles.mallet_seen_flinch` says in the player'
 
 To write your own line, add it to a language file in your addon's `assets/`:
 
-```json title="assets/moody/lang/en_us.json"
+```json title="assets/example_addon/lang/en_us.json"
 {
-  "message.gallifreyan_chronicles.sulky_ignores_you": "The TARDIS pointedly ignores you"
+  "message.gallifreyan_chronicles.example_ignores_you": "The TARDIS pointedly ignores you"
 }
 ```
 
-and use `"key": "sulky_ignores_you"`. A data addon loads its `assets/` as well as its `data/`, so both go in the same
+and use `"key": "example_ignores_you"`. A data addon loads its `assets/` as well as its `data/`, so both go in the same
 addon. Players need the addon installed to see the text. Without it they see the raw key.
 
 ## Effects
@@ -243,5 +243,5 @@ It never kills, and always leaves at least half a heart. Needs an event with a `
 Other mods can add actions. Write them the same way, with their full id as the type:
 
 ```json
-{ "type": "myaddon:explode", "power": 2 }
+{ "type": "example_addon:example_action", "power": 2 }
 ```

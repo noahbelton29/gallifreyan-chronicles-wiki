@@ -53,7 +53,7 @@ rule you broke, and shows an example of the right way.
 events can.
 
 `has_trait` assumes the mod's own traits if you leave the namespace off. For a trait from your own pack, write it in
-full: `has_trait(moody:short_fuse)`.
+full: `has_trait(example_addon:example_short_fuse)`.
 
 ### already_reacted
 

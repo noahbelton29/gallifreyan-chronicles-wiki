@@ -37,7 +37,7 @@ logic, so you can say things like "if it trusts this person less than 20, refuse
 Here's a whole personality. It refuses to fly once it's quite stressed. When someone hits it with the mallet it hits
 them back, and when it lands it throws sparks a quarter of the time.
 
-```json title="data/mypack/tardis_personality/grumpy.json"
+```json title="data/example_addon/tardis_personality/example_personality.json"
 {
   "how_common": 10,
   "refuses_to_fly_when": { "stress_above": 45 },

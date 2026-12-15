@@ -12,7 +12,7 @@ with no loader code, and carries the metadata files for both loaders.
 ## Project layout
 
 ```
-my_addon/
+example_addon/
 ├── settings.gradle
 ├── build.gradle
 ├── gradle.properties
@@ -23,13 +23,13 @@ my_addon/
 ├── addon/
 │   ├── build.gradle
 │   └── src/main/
-│       ├── java/com/example/myaddon/MyAddon.java
+│       ├── java/com/example/exampleaddon/ExampleAddon.java
 │       └── resources/
 │           ├── addon.json
 │           ├── fabric.mod.json
 │           ├── META-INF/neoforge.mods.toml
 │           ├── pack.mcmeta
-│           └── assets/my_addon/...
+│           └── assets/example_addon/...
 ├── neoforge/build.gradle
 └── fabric/build.gradle
 ```
@@ -42,7 +42,7 @@ Put the mod's jars in `libs/`. They're only compiled against. They never end up 
 ## The build files
 
 ```properties title="gradle.properties"
-addon_id=my_addon
+addon_id=example_addon
 addon_version=1.0.0
 minecraft_version=26.4
 neo_form_version=26.4-1
@@ -69,14 +69,14 @@ plugins {
     id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
 }
 
-rootProject.name = 'my_addon'
+rootProject.name = 'example_addon'
 
 include 'addon', 'fabric', 'neoforge'
 ```
 
 ```groovy title="build.gradle"
 allprojects {
-    group = 'com.example.myaddon'
+    group = 'com.example.exampleaddon'
     version = addon_version
 }
 
@@ -139,17 +139,17 @@ Three files describe the addon. **All three must use the same id.** The mod matc
 
 ```json title="addon/src/main/resources/addon.json"
 {
-  "id": "my_addon",
-  "name": "My Addon",
+  "id": "example_addon",
+  "name": "Example Addon",
   "version": "1.0.0",
-  "description": "Adds a gem.",
+  "description": "An example addon.",
   "authors": ["you"],
   "api": 1,
   "requires": {
     "gallifreyan_chronicles": ">=0.1.0 <1.0.0"
   },
   "java": {
-    "main": "com.example.myaddon.MyAddon"
+    "main": "com.example.exampleaddon.ExampleAddon"
   }
 }
 ```
@@ -157,14 +157,14 @@ Three files describe the addon. **All three must use the same id.** The mod matc
 ```json title="addon/src/main/resources/fabric.mod.json"
 {
   "schemaVersion": 1,
-  "id": "my_addon",
+  "id": "example_addon",
   "version": "1.0.0",
-  "name": "My Addon",
+  "name": "Example Addon",
   "environment": "*",
   "custom": {
-    "gallifreyan_chronicles:addon": "com.example.myaddon.MyAddon"
+    "gallifreyan_chronicles:addon": "com.example.exampleaddon.ExampleAddon"
   },
-  "mixins": ["my_addon.mixins.json"],
+  "mixins": ["example_addon.mixins.json"],
   "depends": {
     "gallifreyan_chronicles": "*",
     "minecraft": "~26.4"
@@ -178,24 +178,24 @@ loaderVersion = "[4,)"
 license = "MIT"
 
 [[mods]]
-modId = "my_addon"
+modId = "example_addon"
 version = "1.0.0"
-displayName = "My Addon"
+displayName = "Example Addon"
 
-[modproperties.my_addon]
-"gallifreyan_chronicles:addon" = "com.example.myaddon.MyAddon"
+[modproperties.example_addon]
+"gallifreyan_chronicles:addon" = "com.example.exampleaddon.ExampleAddon"
 
 [[mixins]]
-config = "my_addon.mixins.json"
+config = "example_addon.mixins.json"
 
-[[dependencies.my_addon]]
+[[dependencies.example_addon]]
 modId = "gallifreyan_chronicles"
 type = "required"
 versionRange = "[0,)"
 ordering = "AFTER"
 side = "BOTH"
 
-[[dependencies.my_addon]]
+[[dependencies.example_addon]]
 modId = "minecraft"
 type = "required"
 versionRange = "[26.4,26.5)"
@@ -211,14 +211,14 @@ next to its `assets/`.
 
 ## The entry class
 
-```java title="addon/src/main/java/com/example/myaddon/MyAddon.java"
-package com.example.myaddon;
+```java title="addon/src/main/java/com/example/exampleaddon/ExampleAddon.java"
+package com.example.exampleaddon;
 
 import net.minecraft.world.item.Item;
 import uk.nbforge.gallifreyan_chronicles.addon.api.AddonContext;
 import uk.nbforge.gallifreyan_chronicles.addon.api.GCAddon;
 
-public class MyAddon implements GCAddon {
+public class ExampleAddon implements GCAddon {
     private AddonContext context;
     private int takeOffs;
 
@@ -226,7 +226,7 @@ public class MyAddon implements GCAddon {
     public void onInitialize(AddonContext context) {
         this.context = context;
 
-        context.registerItem("gem", Item::new);
+        context.registerItem("example_item", Item::new);
 
         context.onTakeOff(tardis -> {
             takeOffs++;
@@ -249,13 +249,13 @@ carries on without it.
 
 `onShutdown` runs when the game closes.
 
-The gem still needs its item model definition, model, texture and name. Those go in `assets/my_addon/` like in any mod:
+The item still needs its item model definition, model, texture and name. Those go in `assets/example_addon/` like in any mod:
 
 ```
-assets/my_addon/items/gem.json
-assets/my_addon/models/item/gem.json
-assets/my_addon/textures/item/gem.png
-assets/my_addon/lang/en_us.json        { "item.my_addon.gem": "Gem" }
+assets/example_addon/items/example_item.json
+assets/example_addon/models/item/example_item.json
+assets/example_addon/textures/item/example_item.png
+assets/example_addon/lang/en_us.json        { "item.example_addon.example_item": "Example Item" }
 ```
 
 ## Running it
@@ -365,28 +365,28 @@ tasks.matching { it.name == 'runClient' }.configureEach { dependsOn 'installAddo
 
 </details>
 
-To ship it, run `./gradlew :addon:jar` and hand out `addon/build/libs/my_addon-1.0.0.jar`.
+To ship it, run `./gradlew :addon:jar` and hand out `addon/build/libs/example_addon-1.0.0.jar`.
 
 ## Mixins
 
 The addon is loaded as a real mod, so mixins work the same as in any mod. Anything the [API](api.md) doesn't cover, you
 can do with a mixin.
 
-```json title="addon/src/main/resources/my_addon.mixins.json"
+```json title="addon/src/main/resources/example_addon.mixins.json"
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "com.example.myaddon.mixin",
+  "package": "com.example.exampleaddon.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ServerStopMixin"],
+  "mixins": ["ExampleMixin"],
   "injectors": {
     "defaultRequire": 0
   }
 }
 ```
 
-```java title="addon/src/main/java/com/example/myaddon/mixin/ServerStopMixin.java"
-package com.example.myaddon.mixin;
+```java title="addon/src/main/java/com/example/exampleaddon/mixin/ExampleMixin.java"
+package com.example.exampleaddon.mixin;
 
 import net.minecraft.server.MinecraftServer;
 import org.slf4j.LoggerFactory;
@@ -396,10 +396,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(MinecraftServer.class)
-public abstract class ServerStopMixin {
+public abstract class ExampleMixin {
     @Inject(method = "stopServer", at = @At("HEAD"))
-    private void my_addon$onStop(CallbackInfo ci) {
-        LoggerFactory.getLogger("my_addon").info("The server is stopping");
+    private void example_addon$onStop(CallbackInfo ci) {
+        LoggerFactory.getLogger("example_addon").info("The server is stopping");
     }
 }
 ```

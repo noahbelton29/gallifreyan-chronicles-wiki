@@ -10,7 +10,7 @@ title: Explorer notes
 
 Explorer notes are the handwritten pages players find and read: logbook scraps, rumours, lore. Each file is one note.
 
-```json title="data/tardis_extras/explorer_note/backstory/cold_hands.json"
+```json title="data/example_addon/explorer_note/backstory/example_note.json"
 {
   "kind": "backstory",
   "title": "Logbook, Torn Page",
@@ -66,10 +66,10 @@ Writing backstory notes for a personality is a good way to hint at how it behave
 `title`, `author` and each page are also translation keys, built from the note's id with `:` and `/` turned into dots:
 
 ```
-explorer_note.tardis_extras.backstory.cold_hands.title
-explorer_note.tardis_extras.backstory.cold_hands.author
-explorer_note.tardis_extras.backstory.cold_hands.page.1
-explorer_note.tardis_extras.backstory.cold_hands.page.2
+explorer_note.example_addon.backstory.example_note.title
+explorer_note.example_addon.backstory.example_note.author
+explorer_note.example_addon.backstory.example_note.page.1
+explorer_note.example_addon.backstory.example_note.page.2
 ```
 
 If a key exists in the player's language it's used. If not, the text in the file is shown. So you only need lang
@@ -78,7 +78,7 @@ entries for languages other than the one you wrote the file in.
 ## Testing
 
 ```
-/gc note give tardis_extras:backstory/cold_hands
+/gc note give example_addon:backstory/example_note
 /gc tardis <id> note backstory 3
 ```
 

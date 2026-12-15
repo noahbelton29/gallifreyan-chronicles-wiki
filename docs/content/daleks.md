@@ -16,7 +16,7 @@ spawns, its type is picked at random, weighted by `spawn_weight`.
 
 The simplest new type reuses an existing model with your own textures:
 
-```json title="data/tardis_extras/dalek_type/gold.json"
+```json title="data/example_addon/dalek_type/example_dalek.json"
 {
   "shared_model": "gallifreyan_chronicles:1963",
   "health": 80,
@@ -62,16 +62,16 @@ List the ones your type has art for in `damage_states`. The undamaged look is al
 
 ## Files
 
-For a type with id `tardis_extras:gold`:
+For a type with id `example_addon:example_dalek`:
 
 | What | Where |
 |---|---|
-| model | `assets/tardis_extras/geckolib/models/entity/dalek/gold.json` |
-| model, damaged | `assets/tardis_extras/geckolib/models/entity/dalek/gold_<state>.json` |
-| texture | `assets/tardis_extras/textures/entity/dalek/gold.png` |
-| texture, damaged | `assets/tardis_extras/textures/entity/dalek/gold_<state>.png` |
+| model | `assets/example_addon/geckolib/models/entity/dalek/example_dalek.json` |
+| model, damaged | `assets/example_addon/geckolib/models/entity/dalek/example_dalek_<state>.json` |
+| texture | `assets/example_addon/textures/entity/dalek/example_dalek.png` |
+| texture, damaged | `assets/example_addon/textures/entity/dalek/example_dalek_<state>.png` |
 | glow | the same texture name with `_glowmask` on the end |
-| repair stages | `gold_exploded_repair_<n>.png`, for `n` from 1 up to `repair_textures` |
+| repair stages | `example_dalek_exploded_repair_<n>.png`, for `n` from 1 up to `repair_textures` |
 
 With `shared_model`, the models come from the shared type and you only need the textures. `shared_model:
 "gallifreyan_chronicles:1963"` uses `assets/gallifreyan_chronicles/geckolib/models/entity/dalek/1963.json` and its

@@ -49,7 +49,7 @@ it protects itself instead of attacking.
 Flies happily, but hates taking off and landing. It never refuses, it just makes a fuss. Nothing here can hurt anyone, so
 it's a nice gentle one for survival servers.
 
-```json title="data/moody/tardis_personality/nervous.json"
+```json title="data/example_addon/tardis_personality/example_nervous.json"
 {
   "how_common": 15,
   "refuses_to_fly_when": { "stress_above": 70 },
@@ -83,7 +83,7 @@ The empty option in `pick_one` (`[]`) is a handy trick: it means "do nothing", s
 Owners get away with things that strangers don't. It refuses strangers early, and hits back harder at people it already
 distrusts.
 
-```json title="data/moody/tardis_personality/grudge.json"
+```json title="data/example_addon/tardis_personality/example_grudge.json"
 {
   "how_common": 8,
   "refuses_to_fly_when": { "stress_above": 55, "trust_below": 40 },
@@ -115,7 +115,7 @@ distrusts.
 
 Everything is a big deal. Good for showing how `chance`, `pick_one` and messages combine.
 
-```json title="data/moody/tardis_personality/drama.json"
+```json title="data/example_addon/tardis_personality/example_drama.json"
 {
   "how_common": 5,
   "refuses_to_fly_when": { "stress_above": 40 },
@@ -157,7 +157,7 @@ Everything is a big deal. Good for showing how `chance`, `pick_one` and messages
 Traits can react to events as well as change numbers. This one is a *Guard Dog*: friendly to its owner, short with
 everyone else.
 
-```json title="data/moody/tardis_trait/guard_dog.json"
+```json title="data/example_addon/tardis_trait/example_guard_dog.json"
 {
   "how_common": 6,
   "revealed_when": "a_stranger_upsets_it",

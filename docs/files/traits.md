@@ -10,7 +10,7 @@ Every TARDIS rolls one to three traits when its mind is made (most get two). The
 
 Trait files go in `data/<namespace>/tardis_trait/`.
 
-```json title="data/moody/tardis_trait/short_fuse.json"
+```json title="data/example_addon/tardis_trait/example_short_fuse.json"
 {
   "how_common": 8,
   "revealed_when": "it_gets_stressed",
@@ -60,7 +60,7 @@ they take over from the trait's usual `trust.gained`, `trust.lost` and `trauma_t
 betrayal doesn't change anything for this trait.
 
 Ids in `never_with` without a namespace are the mod's own (`obedient`, `loyal`). Write yours in full, like
-`moody:sulky`.
+`example_addon:example_personality`.
 
 ### revealed_when
 

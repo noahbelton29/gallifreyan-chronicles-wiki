@@ -12,7 +12,7 @@ sidebar_label: Fades
 A fade controls how the exterior fades out on take-off and back in on landing. There are two types: `fade`, which goes
 smoothly, and `pulse`, which throbs in and out the way it does on screen.
 
-```json title="data/tardis_extras/tardis_fade/heavy_pulse.json"
+```json title="data/example_addon/tardis_fade/example_fade.json"
 {
   "type": "pulse",
   "takeoff_delay_ticks": 40,
@@ -27,7 +27,7 @@ smoothly, and `pulse`, which throbs in and out the way it does on screen.
 Set a TARDIS's fade with:
 
 ```
-/gc tardis <id> data fade tardis_extras:heavy_pulse
+/gc tardis <id> data fade example_addon:example_fade
 ```
 
 ## Timing, both types

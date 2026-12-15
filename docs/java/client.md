@@ -11,15 +11,15 @@ dedicated server.
 Implement `GCClientAddon` (`uk.nbforge.gallifreyan_chronicles.addon.api.client`):
 
 ```java
-package com.example.myaddon.client;
+package com.example.exampleaddon.client;
 
 import uk.nbforge.gallifreyan_chronicles.addon.api.client.ClientAddonContext;
 import uk.nbforge.gallifreyan_chronicles.addon.api.client.GCClientAddon;
 
-public class MyClientAddon implements GCClientAddon {
+public class ExampleClientAddon implements GCClientAddon {
     @Override
     public void onInitializeClient(ClientAddonContext context) {
-        context.registerMonitorPage("weather", WeatherPage::new);
+        context.registerMonitorPage("example_page", ExamplePage::new);
     }
 }
 ```
@@ -28,15 +28,15 @@ Point the `gallifreyan_chronicles:client_addon` property at it, next to the `gal
 
 ```json title="fabric.mod.json"
 "custom": {
-  "gallifreyan_chronicles:addon": "com.example.myaddon.MyAddon",
-  "gallifreyan_chronicles:client_addon": "com.example.myaddon.client.MyClientAddon"
+  "gallifreyan_chronicles:addon": "com.example.exampleaddon.ExampleAddon",
+  "gallifreyan_chronicles:client_addon": "com.example.exampleaddon.client.ExampleClientAddon"
 }
 ```
 
 ```toml title="META-INF/neoforge.mods.toml"
-[modproperties.my_addon]
-"gallifreyan_chronicles:addon" = "com.example.myaddon.MyAddon"
-"gallifreyan_chronicles:client_addon" = "com.example.myaddon.client.MyClientAddon"
+[modproperties.example_addon]
+"gallifreyan_chronicles:addon" = "com.example.exampleaddon.ExampleAddon"
+"gallifreyan_chronicles:client_addon" = "com.example.exampleaddon.client.ExampleClientAddon"
 ```
 
 The client class only runs if the main addon started. If it throws, the addon is marked as failed, the same way as for
@@ -59,7 +59,7 @@ A page has two halves:
 The `name` has to be the same in both.
 
 ```java title="server side, in onInitialize"
-context.registerMonitorData("weather", tardis -> {
+context.registerMonitorData("example_page", tardis -> {
     CompoundTag tag = new CompoundTag();
     tag.putBoolean("raining", tardis.server().overworld().isRaining());
     return tag;
@@ -67,10 +67,10 @@ context.registerMonitorData("weather", tardis -> {
 ```
 
 ```java title="client side"
-public class WeatherPage implements AddonMonitorPage {
+public class ExamplePage implements AddonMonitorPage {
     private final MonitorPageContext page;
 
-    public WeatherPage(MonitorPageContext page) {
+    public ExamplePage(MonitorPageContext page) {
         this.page = page;
     }
 
