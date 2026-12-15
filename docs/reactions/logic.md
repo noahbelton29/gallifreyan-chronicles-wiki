@@ -2,7 +2,7 @@
 title: Ifs, chances and random picks
 ---
 
-Most of the time an action with an [`"if"` or `"chance"`](actions#making-an-action-conditional) on it is all you need.
+Most of the time an action with an [`"if"` or `"chance"`](actions.md#making-an-action-conditional) on it is all you need.
 When you want more than that (do *this*, otherwise do *that*, or pick one of a few things at random), use a **block**.
 
 A block is an object with **no `"type"`**. It's exactly one of three kinds, depending on which word it has: `if`,
@@ -10,7 +10,7 @@ A block is an object with **no `"type"`**. It's exactly one of three kinds, depe
 
 ## if
 
-Runs `then` when the [condition](conditions) is true, and `else` when it isn't.
+Runs `then` when the [condition](conditions.md) is true, and `else` when it isn't.
 
 ```json
 {

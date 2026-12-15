@@ -1,0 +1,108 @@
+---
+title: mallet_hit
+description: Fires every time someone hits the TARDIS with the mallet, unless it's frozen in terror.
+---
+
+<EventInfo
+  name="mallet_hit"
+  fires="it's hit with the mallet and isn't frozen"
+  you="whoever swung it"
+  numbers="none"
+  cooldown="none, every hit"
+  refuse="no"
+  builtin="obedient, aggressive"
+/>
+
+The mallet is the mod's big blunt tool for a stubborn TARDIS, and `mallet_hit` is the TARDIS's answer to it. A lot
+happens on every hit before your actions get a turn. Knowing what it is helps you write reactions that fit.
+
+## Everything that happens on a hit
+
+<Steps>
+  <Step title="The damage">
+    <ul>
+      <li>fear of the hitter goes up by the personality's <a href="../files/personality-file#mallet"><code>fear_per_hit</code></a></li>
+      <li>stress +8</li>
+      <li>trust in the hitter −6, times the traits' <code>trust.lost_when_abused</code></li>
+      <li>trauma, less for each hit in the same beating. See <a href="../mind/trauma#how-much-a-hit-does">how much a hit does</a>.</li>
+      <li>traits set to <code>it_is_hit</code> are revealed</li>
+    </ul>
+  </Step>
+  <Step title="The show">
+    A harmless bang (bigger the more scared it is), sparks, and the interior shudders. From the second hit in a beating
+    the alarm flashes. From the fifth, it flashes three times.
+  </Step>
+  <Step title="Forced claim?">
+    If nobody owns it, and this is its finder's third hit in a row, it gives in and accepts them. That's the end of it:
+    no event fires.
+  </Step>
+  <Step title="Betrayal?">
+    If this is the eighth hit in a beating, and the hitter had at least 50 trust when the beating started, it's
+    <a href="../mind/trust#betrayal">betrayed</a>. It says so, and no event fires.
+  </Step>
+  <Step title="Frozen?">
+    If it's terrified of the hitter, the hit goes to <a href="mallet-hit-while-terrified"><code>mallet_hit_while_terrified</code></a>
+    instead, and this event doesn't fire.
+  </Step>
+  <Step title="Your reactions" yours>
+    The personality's <code>mallet_hit</code> actions, then each trait's.
+  </Step>
+  <Step title="The default message">
+    If nothing <a href="../events#already-reacted">reacted</a>, it tells the hitter how it took it: a shudder under 30 fear, a
+    flinch from 30 to 60, and cowering above that.
+  </Step>
+</Steps>
+
+Betrayal and forced claims take over the whole hit. A TARDIS that's been betrayed doesn't also hit back on that
+swing. The moment is about the betrayal.
+
+## What you can use
+
+Everything. The hitter is standing right there, so `message`, `hit_back`, `lash_out` and `is_inside` all work.
+
+Since fear and trust have *already changed* when your actions run, `fear` reads the fear after this hit. That's usually
+what you want: `"if": "fear > 50"` means "if this hit pushed it past 50".
+
+## What the built-in personalities do
+
+| Personality | Does |
+|---|---|
+| obedient | reveals itself |
+| submissive | nothing extra |
+| defensive | nothing extra |
+| aggressive | hits back for 2 to 6 damage with a big push, then reveals if it did |
+
+Submissive and defensive leave it to the default message.
+
+## Ideas
+
+```json title="Only fights back against strangers"
+"mallet_hit": [
+  { "type": "hit_back", "if": "not is_owner" },
+  { "type": "reveal", "if": "already_reacted" }
+]
+```
+
+```json title="A trait that sulks, keeping its doors shut afterwards"
+"mallet_hit": [
+  "lock_doors",
+  { "type": "add_stress", "amount": 4 }
+]
+```
+
+```json title="Gets more dangerous the more it's hurt"
+"mallet_hit": [
+  {
+    "if": "trauma > 60",
+    "then": [{ "type": "hit_back", "min_damage": 4, "max_damage": 8 }],
+    "else": [{ "type": "hit_back", "chance": 0.3 }]
+  }
+]
+```
+
+:::caution
+
+`hit_back` marks the hit as [reacted to](index.mdx#already-reacted), so the default "it flinches" message won't show. If you
+use `hit_back` with a `chance`, the default message still shows on the hits where it didn't fire.
+
+:::

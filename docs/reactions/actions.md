@@ -2,7 +2,7 @@
 title: Actions
 ---
 
-An **action** is one thing the TARDIS does in response to an [event](events). Every action is written one of two ways.
+An **action** is one thing the TARDIS does in response to an [event](../events/index.mdx). Every action is written one of two ways.
 
 If it has no settings, or you're happy with the defaults, just write its name:
 
@@ -21,7 +21,7 @@ ones it does have.
 
 ## Making an action conditional
 
-Any action can also take an `"if"` and a `"chance"`. It only runs if the [condition](conditions) is true, and then only
+Any action can also take an `"if"` and a `"chance"`. It only runs if the [condition](conditions.md) is true, and then only
 that fraction of the time:
 
 ```json
@@ -29,11 +29,11 @@ that fraction of the time:
 ```
 
 That reads as "if it trusts you less than 30, shock you half the time". For anything more involved, like "do this,
-otherwise do that", see [Ifs, chances and random picks](logic).
+otherwise do that", see [Ifs, chances and random picks](logic.md).
 
 ## Refusing to fly
 
-These three only work in [`unwilling_to_fly`](events#unwilling_to_fly). Putting them anywhere else is an error.
+These three only work in [`unwilling_to_fly`](../events/unwilling-to-fly.mdx). Putting them anywhere else is an error.
 
 ### refuse
 
@@ -94,7 +94,7 @@ Tells the crew which personality it has. Personalities start hidden and players 
 | `personality` | `true` | reveal the personality |
 | `traits` | none | also reveal any traits that are set to show up at this moment, for example `"it_is_hit"` |
 
-The `traits` values are the same as a trait's [`revealed_when`](traits#revealed_when).
+The `traits` values are the same as a trait's [`revealed_when`](../files/traits.md#revealed_when).
 
 ## Talking
 
@@ -180,7 +180,7 @@ Slams the doors shut and shakes the room. Happens inside and outside at once.
 ## Hurting people
 
 Use these sparingly. They're the ones players remember. The three "hit back" actions all count as the TARDIS
-[having reacted](conditions#already_reacted), which you can check afterwards.
+[having reacted](conditions.md#already_reacted), which you can check afterwards.
 
 ### shield
 
@@ -217,7 +217,7 @@ scared it into obeying. Needs an event with a player.
 ### savage
 
 The worst it can do. Hurts, sets them on fire and throws them across the room. It's softer the closer it is to snapping
-out of terror. Only works in [`mallet_hit_while_terrified`](events#mallet_hit_while_terrified).
+out of terror. Only works in [`mallet_hit_while_terrified`](../events/mallet-hit-while-terrified.mdx).
 
 | Setting | Default | Meaning |
 |---|---|---|

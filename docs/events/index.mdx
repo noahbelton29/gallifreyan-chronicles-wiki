@@ -1,0 +1,81 @@
+---
+title: Events
+description: The eight moments a TARDIS can react to, what each one knows, and the order things run in.
+---
+
+An **event** is a moment the TARDIS can react to. You list actions under an event's name in a personality's or trait's
+`on` section, and they run every time that moment comes up.
+
+```json
+"on": {
+  "mallet_hit": ["reveal"],
+  "landing": [{ "type": "sparks", "chance": 0.25 }]
+}
+```
+
+There are eight events. Each has its own page with the details.
+
+<Cards>
+  <Card to="events/unwilling-to-fly" title="unwilling_to_fly">It's been asked to take off and doesn't want to. The only event that can stop a flight.</Card>
+  <Card to="events/mallet-seen" title="mallet_seen">Someone it's afraid of is holding the mallet near the console.</Card>
+  <Card to="events/mallet-hit" title="mallet_hit">It's just been hit with the mallet.</Card>
+  <Card to="events/mallet-hit-while-terrified" title="mallet_hit_while_terrified">Hit while frozen in terror. Each one brings it closer to giving in.</Card>
+  <Card to="events/scared-by-player-entering" title="scared_by_player_entering">Someone it dreads has just walked in.</Card>
+  <Card to="events/stroked-too-much" title="stroked_too_much">Stroked long after it asked them to stop.</Card>
+  <Card to="events/taking-off" title="taking_off">It's leaving. Nobody in particular.</Card>
+  <Card to="events/landing" title="landing">It's arrived. Nobody in particular.</Card>
+</Cards>
+
+## What each event knows
+
+Events differ in what they can tell your actions. That decides which actions and condition words you're allowed to use.
+If you use something the event doesn't have, the pack won't load, and the error tells you which event lacks what.
+
+| Event | someone | a player who's there | severity | progress | a take-off |
+|---|:-:|:-:|:-:|:-:|:-:|
+| `unwilling_to_fly` | ✓ | | | | ✓ |
+| `mallet_seen` | ✓ | ✓ | | | |
+| `mallet_hit` | ✓ | ✓ | | | |
+| `mallet_hit_while_terrified` | ✓ | ✓ | | ✓ | |
+| `scared_by_player_entering` | ✓ | ✓ | ✓ | | |
+| `stroked_too_much` | ✓ | ✓ | ✓ | | |
+| `taking_off` | | | | | |
+| `landing` | | | | | |
+
+**Someone** is a person the TARDIS has feelings about, so you can read `trust`, `fear`, `is_owner`, `is_cowed`, and use
+`add_trust` and `add_fear`.
+
+**A player who's there** is someone actually standing in the world. You need that to `message` them, `hit_back`, or tell
+whether they're `is_inside`. In `unwilling_to_fly` the pilot is only *someone*: the take-off knows who
+they are, not where they're standing.
+
+**Severity** goes from 0 to 1 and says how bad the moment was. `lash_out` reads it, and so can conditions.
+
+**Progress** goes from 0 to 1 and says how close it is to snapping out of terror.
+
+**A take-off** means `balk`, `refuse` and `fight` can stop it, and `already_refused` makes sense.
+
+Every event has `stress`, `trauma`, `has_trait(...)` and `already_reacted`, and can use actions that only touch the
+TARDIS itself (sounds, sparks, doors, stress, `reveal`).
+
+## Who goes first
+
+For most events the **personality runs first**, then each trait in the order it was rolled. Everything runs: one
+reacting doesn't stop the next.
+
+`unwilling_to_fly` is the exception. **Traits go first**, and the personality only runs if no trait has refused yet.
+That lets a trait like "always lets its owner fly" take over before the personality gets a say.
+
+## Already reacted
+
+Some actions mark the moment as **reacted to** when they actually do something: `hit_back`, `lash_out` and `savage`.
+`already_reacted` is true after that, for the rest of that event, across the personality and every trait.
+
+That has two uses:
+
+- **Reveal only when something visible happened.** `{ "if": "already_reacted", "then": ["reveal"] }` straight after a
+  `lash_out` that might not fire.
+- **Not doubling up.** A trait can check `not already_reacted` so it doesn't pile a second reaction onto the personality's.
+
+It also matters to the mod. When nothing has reacted, `mallet_hit` and `mallet_hit_while_terrified` show their default
+messages. When something has, they stay quiet so they don't talk over you.

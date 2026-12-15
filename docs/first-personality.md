@@ -58,7 +58,7 @@ Open `sulky.json` and start with this:
 
 Going through it line by line:
 
-- `how_common` is a weight. Most of the built-in personalities sit around 30, so 10 makes this one fairly rare. See [the personality file](personality-file#how_common) for how the weights work.
+- `how_common` is a weight. Most of the built-in personalities sit around 30, so 10 makes this one fairly rare. See [the personality file](files/personality-file.md#how_common) for how the weights work.
 - `refuses_to_fly_when` says it stops wanting to fly once its stress reaches 50 (stress goes from 0 to 100).
 - `mallet` says that if someone scares it enough (fear of 70 or more), it'll fly for them anyway. Leave this out and
   fear never makes it give in.
@@ -107,7 +107,7 @@ A few things worth pointing out:
 - An action with no settings can be written as just its name in quotes, like `"refuse"`. If it has settings, it's an
   object with a `"type"`.
 - `mallet_seen_flinch` is one of the mod's own messages. You can add your own, see
-  [custom messages](actions#custom-messages).
+  [custom messages](reactions/actions.md#custom-messages).
 
 ## 4. Load it and try it
 
@@ -117,7 +117,7 @@ Back in the game, run:
 /reload
 ```
 
-If nothing complains in chat, it loaded. If something's wrong, check [When it won't load](troubleshooting). The error
+If nothing complains in chat, it loaded. If something's wrong, check [When it won't load](troubleshooting.md). The error
 says exactly which line is the problem.
 
 New TARDISes now have a chance of rolling `sulky`, but you don't want to keep making TARDISes until you get lucky.
@@ -158,11 +158,11 @@ Or it could only shock people some of the time:
 ```
 
 When one action isn't enough, there are blocks for "do this, otherwise do that" and "pick one of these at random".
-They're all on [Ifs, chances and random picks](logic), and the list of things you can check is on
-[Conditions](conditions).
+They're all on [Ifs, chances and random picks](reactions/logic.md), and the list of things you can check is on
+[Conditions](reactions/conditions.md).
 
 ## Where next
 
-- [Events](events) has everything a TARDIS can react to.
-- [Actions](actions) has everything it can do about it.
-- [Examples](examples) has a few complete personalities to pull apart.
+- [Events](events/index.mdx) has everything a TARDIS can react to.
+- [Actions](reactions/actions.md) has everything it can do about it.
+- [Examples](examples.md) has a few complete personalities to pull apart.

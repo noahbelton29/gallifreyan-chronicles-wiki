@@ -1,0 +1,95 @@
+---
+title: unwilling_to_fly
+description: Fires when someone tries to take off and the TARDIS doesn't want to go.
+---
+
+<EventInfo
+  name="unwilling_to_fly"
+  fires="the take-off lever is pulled and it's unwilling"
+  you="the pilot (who, but not where)"
+  numbers="none"
+  cooldown="none, every pull"
+  refuse="yes: balk, refuse, fight"
+  builtin="submissive, defensive, aggressive"
+/>
+
+`unwilling_to_fly` is the event that decides whether the TARDIS goes. It's the only event that can stop a flight, and
+the one players will meet most often.
+
+It **doesn't** fire on every take-off, only when the TARDIS is *unwilling*. A happy TARDIS never runs these actions.
+
+## When it fires
+
+When someone pulls the lever, the TARDIS is unwilling if stress is too high or trust in the pilot is too low, compared
+with the personality's [`refuses_to_fly_when`](../files/personality-file.md#refuses_to_fly_when). Traits and PTSD shift
+those lines. [Refusing to fly](../mind/refusing.mdx#the-decision) walks through the whole check.
+
+If it's unwilling but [cowed](../mind/fear.mdx#cowed), it flies anyway and this event doesn't fire.
+
+## What's already happened
+
+By the time your actions run:
+
+- its personality has been revealed, and so have any traits with `revealed_when: it_refuses`
+- if the pilot isn't the owner, traits with `a_stranger_upsets_it` have been revealed
+- nothing has been added to stress or taken from trust. Any of that is up to you.
+
+## The order
+
+<Steps>
+  <Step title="Each trait, in order" yours>
+    Each trait's actions run. Once one of them refuses, the rest still run, but it's decided.
+  </Step>
+  <Step title="The personality" yours>
+    Only if no trait has refused.
+  </Step>
+  <Step title="The verdict">
+    The last refusal action wins. If none of them refused, it flies.
+  </Step>
+</Steps>
+
+## What you can use
+
+- `trust`, `fear`, `is_owner`, `is_cowed` about the pilot
+- `add_trust`, `add_fear` on the pilot
+- `balk`, `refuse`, `fight`, and `already_refused`
+- everything about the TARDIS: stress, trauma, sounds, sparks, doors, `reveal`
+
+You **can't** `message`, `hit_back`, `lash_out` or check `is_inside` here. The take-off only knows *who* the pilot is,
+not where they're standing.
+
+## What the built-in personalities do
+
+| Personality | Does |
+|---|---|
+| obedient | nothing here, so it never refuses |
+| submissive | balks, plays a low drum note, reveals |
+| defensive | +2 stress, refuses, throws up a shield around the console, locks the doors, reveals |
+| aggressive | fights, slams the doors and locks them, reveals |
+
+## Ideas
+
+```json title="Lets the owner coax it, refuses anyone else"
+"unwilling_to_fly": [
+  { "if": "is_owner", "then": ["balk"], "else": ["refuse"] }
+]
+```
+
+```json title="A trait that won't fly while hurting"
+"unwilling_to_fly": [
+  { "type": "refuse", "if": "trauma > 60" }
+]
+```
+
+```json title="Holds a grudge against people it fears"
+"unwilling_to_fly": [
+  { "if": "fear > 30", "then": ["fight"], "else": ["balk"] }
+]
+```
+
+:::note
+
+A personality with **no** `unwilling_to_fly` actions will never refuse, whatever `refuses_to_fly_when` says. It still
+counts as unwilling, so it still reveals itself. It just goes anyway.
+
+:::

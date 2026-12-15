@@ -53,7 +53,7 @@ If a TARDIS has two traits that both change the same thing, they multiply togeth
 | `refuses_sooner_by` | `0` | moves the stress limit for flying down by this much |
 | `refuses_strangers_sooner_by` | `0` | same, but only for pilots who aren't its owner |
 | `if_betrayed` | none | multipliers that kick in after its owner betrays it (beats it after it trusted them) |
-| `on` | nothing | [events](events) it reacts to, same as a personality |
+| `on` | nothing | [events](../events/index.mdx) it reacts to, same as a personality |
 
 `if_betrayed` has `trust_gained`, `trust_lost` and `trauma_taken`, all multipliers. Once the TARDIS has been betrayed,
 they take over from the trait's usual `trust.gained`, `trust.lost` and `trauma_taken`. Leave `if_betrayed` out and
@@ -79,7 +79,7 @@ Traits are hidden until something gives them away. `revealed_when` picks the mom
 | `it_sees_the_mallet` | sees the mallet |
 | `never` | (stays hidden) |
 
-The [`reveal`](actions#reveal) action can also reveal traits early, by passing one of these as its `traits` setting.
+The [`reveal`](../reactions/actions.md#reveal) action can also reveal traits early, by passing one of these as its `traits` setting.
 
 ## Trait reactions
 

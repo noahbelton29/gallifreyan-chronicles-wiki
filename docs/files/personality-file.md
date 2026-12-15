@@ -56,8 +56,8 @@ The point where the TARDIS stops wanting to fly. It has two fields, and either o
 | `stress_above` | never | unwilling once its stress reaches this (0 to 100) |
 | `trust_below` | never | unwilling with a pilot it trusts less than this (0 to 100) |
 
-When either is crossed, the `unwilling_to_fly` [event](events#unwilling_to_fly) fires. Remember it only actually refuses
-if something in that event says `refuse`, `balk` or `fight`. Some [traits](traits) shift the stress line down a bit, and
+When either is crossed, the `unwilling_to_fly` [event](../events/unwilling-to-fly.mdx) fires. Remember it only actually refuses
+if something in that event says `refuse`, `balk` or `fight`. Some [traits](traits.md) shift the stress line down a bit, and
 strangers can push it lower still.
 
 ## mallet
@@ -89,7 +89,7 @@ trauma.
 
 **Default:** no reactions
 
-A map from [event names](events) to lists of [actions](actions). This is where the personality comes alive:
+A map from [event names](../events/index.mdx) to lists of [actions](../reactions/actions.md). This is where the personality comes alive:
 
 ```json
 "on": {
@@ -101,9 +101,9 @@ A map from [event names](events) to lists of [actions](actions). This is where t
 }
 ```
 
-Each event's actions run in order, top to bottom. If the TARDIS has [traits](traits) with reactions to the same event,
+Each event's actions run in order, top to bottom. If the TARDIS has [traits](traits.md) with reactions to the same event,
 the personality's actions run first and then each trait's, except for `unwilling_to_fly`, which runs the other way round
-(see [Events](events#unwilling_to_fly)).
+(see [Events](../events/unwilling-to-fly.mdx)).
 
 ## id
 

@@ -30,11 +30,11 @@ inside the right `{ }`: `stress_above` goes inside `refuses_to_fly_when`, not at
 ### `unknown event 'xyz', the events are ...`
 
 The name under `on` isn't an event. Events were renamed in an older update (`hit` became `mallet_hit`, `you_enter`
-became `scared_by_player_entering`), so old packs often hit this. See [Events](events).
+became `scared_by_player_entering`), so old packs often hit this. See [Events](events/index.mdx).
 
 ### `unknown action 'xyz', the actions are ...`
 
-The `"type"` (or the bare name) isn't an action. Usually a typo. See [Actions](actions).
+The `"type"` (or the bare name) isn't an action. Usually a typo. See [Actions](reactions/actions.md).
 
 ### `refuse in landing needs a take-off it can refuse, but landing doesn't have one`
 
@@ -45,7 +45,7 @@ in `taking_off` fails the same way.
 ### `condition '...': severity is a number, so ... needs it compared`
 
 You've used a number like it was yes or no. Write `severity > 0.5`, not `severity`. See
-[Conditions](conditions#the-rules).
+[Conditions](reactions/conditions.md#the-rules).
 
 ### `condition '...': unknown word 'xyz', you can use ...`
 
@@ -54,7 +54,7 @@ The list after "you can use" is everything that's valid.
 
 ### `'refuse' can't have "then"`
 
-`then` and `else` belong to [blocks](logic), which don't have a `"type"`. If you want an action to only run sometimes,
+`then` and `else` belong to [blocks](reactions/logic.md), which don't have a `"type"`. If you want an action to only run sometimes,
 give it an `"if"` or `"chance"` directly:
 
 ```json
@@ -64,7 +64,7 @@ give it an `"if"` or `"chance"` directly:
 ### `a block can only be one of if, chance or pick_one`
 
 You've put two of those words on the same object. Nest one inside the other's `then` instead. See
-[Putting blocks inside blocks](logic#putting-blocks-inside-blocks).
+[Putting blocks inside blocks](reactions/logic.md#putting-blocks-inside-blocks).
 
 ### `an action needs a "type"`
 
@@ -73,13 +73,13 @@ An object with settings but no `"type"` and no `if`/`chance`/`pick_one`. Add the
 ## It loads, but doesn't do anything
 
 - **It never refuses to fly.** Check the TARDIS is actually unwilling: is stress above `stress_above`? Also check
-  [`fear_needed_to_obey`](personality-file#mallet). If the pilot scares it enough, it gives in before your actions
+  [`fear_needed_to_obey`](files/personality-file.md#mallet). If the pilot scares it enough, it gives in before your actions
   run. And make sure something in `unwilling_to_fly` actually says `refuse`, `balk` or `fight`.
 - **The TARDIS doesn't have your personality.** Personalities are rolled once, when the TARDIS's mind is first made.
   Existing TARDISes keep what they had. Use `/gc tardis <id> data mind personality <yours>` to test, or
   `/gc tardis <id> mind reroll` to roll again.
 - **A message shows up as a weird key.** The text needs to be in a resource pack, see
-  [custom messages](actions#custom-messages).
+  [custom messages](reactions/actions.md#custom-messages).
 - **A reaction only happens once in a while.** Some events have built-in cooldowns so they don't spam. For example
   `scared_by_player_entering` only fires once a minute per person.
 

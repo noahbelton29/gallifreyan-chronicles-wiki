@@ -45,7 +45,7 @@ rule you broke, and shows an example of the right way.
 | `is_inside` | the event happened inside the TARDIS | a player |
 | `already_reacted` | an earlier action already hit back or lashed out | |
 | `already_refused` | an earlier action already refused to fly | `unwilling_to_fly` |
-| `has_trait(id)` | the TARDIS has that [trait](traits), for example `has_trait(loyal)` | |
+| `has_trait(id)` | the TARDIS has that [trait](../files/traits.md), for example `has_trait(loyal)` | |
 | `true`, `false` | always / never | |
 
 "Someone" means any event that has a "you". "A player" means any event except `unwilling_to_fly`, `taking_off` and

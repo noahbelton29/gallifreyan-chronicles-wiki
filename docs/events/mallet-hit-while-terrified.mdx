@@ -1,0 +1,66 @@
+---
+title: mallet_hit_while_terrified
+description: Fires when a TARDIS frozen in terror is hit, on the way to snapping out of it.
+---
+
+<EventInfo
+  name="mallet_hit_while_terrified"
+  fires="it's hit while frozen in terror of the hitter"
+  you="whoever swung it"
+  numbers="progress"
+  cooldown="none, every hit"
+  refuse="no"
+  builtin="aggressive"
+/>
+
+When a TARDIS is [terrified](../mind/fear.mdx#the-ladder) of someone who has hurt it, it **freezes**: nothing on the
+console moves for them. Hitting it again doesn't do the usual [`mallet_hit`](mallet-hit.mdx). It fires this event
+instead, and every hit brings it closer to **snapping out of it**.
+
+This is the darkest event in the system. Most personalities should leave it alone and let the defaults speak. The
+aggressive personality uses it to fight like a cornered animal.
+
+## How snapping out works
+
+1. On the first hit while frozen, it decides how many hits it'll take. That's a random number from the personality's
+   [`hits_to_snap_out_of_terror`](../files/personality-file.md#mallet).
+2. Each hit counts towards it. **`progress`** is how far along it is, from just above 0 up to 1 on the last hit.
+3. On the last hit it gives in. It does what the hitter wants for **30 seconds** ([cowed](../mind/fear.mdx#cowed)), and
+   they earn an advancement nobody should be proud of.
+4. Until then, if nothing reacted, it tells them it's resisting.
+
+All the usual damage from a hit still happens first: fear, stress, trust, trauma, betrayal. That means it's still
+getting more afraid as it's snapped out.
+
+## What you can use
+
+Everything `mallet_hit` has, plus `progress`:
+
+```json
+"mallet_hit_while_terrified": [
+  { "if": "progress < 0.5", "then": [{ "type": "savage" }] }
+]
+```
+
+## What the built-in personalities do
+
+| Personality | hits to snap out | Does |
+|---|---|---|
+| obedient | 1–2 | nothing, defaults only |
+| submissive | 2–3 | nothing, defaults only |
+| defensive | 3–5 | nothing, defaults only |
+| aggressive | 5–8 | savages them for 4 to 10 damage and sets them on fire for 3 seconds, then reveals if it did |
+
+## Ideas
+
+```json title="Fights hard at first, gives up as it weakens"
+"mallet_hit_while_terrified": [
+  { "type": "savage", "if": "progress < 0.6", "chance": 0.75 }
+]
+```
+
+```json title="Whimpers instead"
+"mallet_hit_while_terrified": [
+  { "type": "sound", "sound": "gallifreyan_chronicles:tardis_drum", "pitch": 0.4, "volume": 0.3 }
+]
+```

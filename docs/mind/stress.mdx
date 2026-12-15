@@ -1,0 +1,111 @@
+---
+title: Stress
+description: What stresses a TARDIS, how fast it calms down, and what happens at each level.
+---
+
+<div className="infobox">
+  <div className="infobox-title">Stress</div>
+  <table>
+    <tbody>
+      <tr><th>Belongs to</th><td>the whole TARDIS</td></tr>
+      <tr><th>Range</th><td>0 to 100</td></tr>
+      <tr><th>Fades</th><td>1 point every 5 seconds</td></tr>
+      <tr><th>Condition word</th><td><code>stress</code></td></tr>
+      <tr><th>Action</th><td><code>add_stress</code></td></tr>
+      <tr><th>Trait fields</th><td><code>stress.builds_up</code>, <code>stress.calms_down</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+**Stress** is how wound up the TARDIS is right now. It's the fastest of the four numbers: it spikes when something goes
+wrong and drains away again within a few minutes. It belongs to the TARDIS as a whole, so everyone aboard feels it.
+
+Stress is what usually decides whether a TARDIS will fly. It's the main thing
+[`refuses_to_fly_when.stress_above`](../files/personality-file.md#refuses_to_fly_when) looks at.
+
+## What happens at each level
+
+<Meter
+  zones={[
+    {from: 0, to: 30, label: 'calm', tone: 'calm'},
+    {from: 30, to: 60, label: 'uneasy', tone: 'warn'},
+    {from: 60, to: 75, label: 'struggling', tone: 'hot'},
+    {from: 75, to: 100, label: 'panic', tone: 'danger'},
+  ]}
+  markers={[{at: 50, label: 'self-feeding in flight'}, {at: 95, label: 'crash'}]}
+/>
+
+| Stress | What it does |
+|---|---|
+| under 10 | Stroking it does nothing more for stress. It's already calm. |
+| under 30 | Landings count as **calm landings**: everyone aboard it's comfortable with gains 2 trust, and trauma heals a little. The alarm switches off. |
+| above 30 | Turbulence starts in flight, gently at first. The shake gets stronger the higher stress goes, and it's violent near the top. |
+| 50 and up | In flight, stress feeds itself: it gains half a point a second, more than it calms, so it keeps *rising* by about a third of a point a second. An obedient TARDIS that takes off this stressed gives its personality away. |
+| 60 and up | It's struggling. A distress sound plays once, and the console creaks and groans. |
+| 75 and up | Panic. The alarm goes, and sparks fly off the console in flight. |
+| 95 and up | After at least a minute in the vortex, it crash-lands to get out of there. Stress is set to 60 afterwards. |
+
+Once it gets past 50 in flight, the only way out is down. That's on purpose. A TARDIS that's flown while frightened
+should be a problem the crew has to deal with.
+
+## What raises it
+
+| Cause | Stress |
+|---|---|
+| hit with the mallet | +8 |
+| taking off again within 30 seconds of landing | +10 |
+| taking off with damaged systems | +8 |
+| a take-off being forced to stop | +6 |
+| the wrong key used on it | +4 |
+| someone it fears holding the mallet nearby | +2 |
+| being stroked while it's stressed, and it backfires | +3 |
+| being stroked long after it's had enough | +1.5 each time |
+| flying at 50 stress or more | +0.5 every second |
+| the [`fight`](../reactions/actions.md#fight) action | +2 × anger level (by default) |
+| the pilot not giving up when it balks | +5, +10, then +15 |
+| your own [`add_stress`](../reactions/actions.md#add_stress) actions | whatever you say |
+
+### Things that change how much it gains
+
+Every *gain* goes through a few multipliers before it lands. Losses are never changed.
+
+1. **Traits.** `stress.builds_up` multiplies every gain. Skittish uses 1.4, so it gets 40% more stressed by everything.
+2. **PTSD.** A TARDIS with fresh PTSD gains 30% more. This fades as it [recovers](trauma.mdx#ptsd).
+3. **Trust in the owner.** If it trusts its owner 75 or more, every gain is cut by a quarter. A TARDIS that feels safe
+   with its owner takes things better.
+
+They multiply together. A skittish TARDIS with fresh PTSD and a trusted owner gains 8 × 1.4 × 1.3 × 0.75 ≈ 10.9 from one
+mallet hit.
+
+## What lowers it
+
+| Cause | Stress |
+|---|---|
+| time | −1 every 5 seconds (−12 a minute) |
+| stroking the console | about −1.5 per stroke, less if it's tired of you |
+| a peace offering | −10, less if you've given several in a row |
+| your own `add_stress` with a negative amount | whatever you say |
+
+`stress.calms_down` multiplies how fast time calms it. Skittish uses 1.8, so it's quick to panic and quick to get over
+it. Grudge Holder uses 0.7 and stays wound up for longer.
+
+From full stress to nothing takes about eight and a half minutes with no traits.
+
+## Using it in reactions
+
+`stress` works in every event, because it belongs to the TARDIS and not to anyone in particular:
+
+```json
+"landing": [
+  { "type": "sparks", "size": "big", "if": "stress > 60" },
+  { "type": "add_stress", "amount": -5, "if": "stress < 30" }
+]
+```
+
+:::tip
+
+Remember that `stress_above` is checked against the stress *at the moment the lever is pulled*, after all the
+multipliers. If you want a TARDIS that refuses often, a lower `stress_above` usually feels better than adding stress in
+lots of reactions. The second approach makes it spiral.
+
+:::

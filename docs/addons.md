@@ -54,7 +54,7 @@ anywhere, so only do that if it really does.
 | `TAKEOFF` | there's a take-off to refuse (`context.refusal`) |
 
 You can't call an action `if`, `chance`, `pick_one`, `then`, `else` or `weights`, because those are taken by
-[blocks](logic).
+[blocks](reactions/logic.md).
 
 ## Adding an event
 

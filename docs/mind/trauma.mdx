@@ -1,0 +1,97 @@
+---
+title: Trauma and PTSD
+description: Lasting damage from the mallet, how it heals, and what happens when it doesn't.
+---
+
+<div className="infobox">
+  <div className="infobox-title">Trauma</div>
+  <table>
+    <tbody>
+      <tr><th>Belongs to</th><td>the TARDIS, plus a share per person</td></tr>
+      <tr><th>Range</th><td>0 to 100</td></tr>
+      <tr><th>Fades</th><td>1 point every 10 minutes</td></tr>
+      <tr><th>At 80</th><td>PTSD</td></tr>
+      <tr><th>Condition word</th><td><code>trauma</code></td></tr>
+      <tr><th>Trait field</th><td><code>trauma_taken</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+**Trauma** is the lasting damage. Stress and fear wear off over minutes, but trauma takes hours, and enough of it changes
+the TARDIS for good.
+
+It's kept twice: once as a total for the whole TARDIS, and once for each person who caused it. The total is what
+`trauma` reads in a condition, and it decides PTSD. Each person's share sets the [fear floor](fear.mdx#how-it-fades-and-when-it-doesnt)
+for them.
+
+## How much a hit does
+
+Each mallet hit adds:
+
+> `trauma_per_hit` × sensitivity × `trauma_taken` × falloff
+
+- **`trauma_per_hit`** comes from the [personality](../files/personality-file.md#mallet). It's 3 by default; the built-in
+  ones use 3 to 5.
+- **Sensitivity** is between 0.75 and 1.25, picked once per TARDIS and never changed. Two TARDISes with the same
+  personality can take the same beating differently.
+- **`trauma_taken`** is the product of its traits. Loyal uses 1.5 and feels it the most. Distrusting uses 0.7.
+- **Falloff**: in one beating, each hit does 25% less than the one before, down to a quarter. The first hit always
+  hurts the most.
+
+A beating ends after five minutes without a hit, and the falloff resets with it.
+
+## How it heals
+
+| Cause | Trauma |
+|---|---|
+| time | −1 every 10 minutes |
+| a calm landing (stress under 30) | −1.5 total, and each person aboard who hurt it gets one hit forgiven and 1.5 of their share healed |
+| a peace offering | about −1, and one of the giver's hits forgiven |
+
+Forgiving hits matters as much as the trauma itself. Freezing, the fear floor and PTSD's grudges all look at whether
+someone has *unforgiven* hits. Enough calm landings with the person aboard, and it lets go.
+
+## PTSD
+
+Once total trauma reaches **80**, the TARDIS develops PTSD. It's a disability, so it's permanent. It's also the one
+thing in the mind that can't be rolled: a TARDIS is never born with it.
+
+PTSD has a **strength** that starts at full and fades as the TARDIS recovers. Every calm landing closes 3% of the gap
+that's left. After about 75 calm landings it's 90% recovered, and it tells its owner things are getting easier.
+
+While it's strong:
+
+<Steps>
+  <Step title="Everything stresses it more">
+    Every stress gain is up to 30% bigger.
+  </Step>
+  <Step title="It decides who it lets in">
+    Once a day, for each person, it decides whether it accepts them. Anyone who has hurt or betrayed it is never accepted.
+    For everyone else the chance is 25%, plus up to 50% as it recovers, plus up to 25% for how much it trusts them.
+  </Step>
+  <Step title="It's harder on people it hasn't accepted">
+    Its <code>trust_below</code> line goes up by as much as 50 for them, so it's far more likely to refuse them. When they
+    walk in it can get a fright even if it isn't afraid of them, and it's wary of their strokes.
+  </Step>
+  <Step title="Fear and comfort both work differently">
+    Fear of anyone who hurt it can't fade below 30 (60% of 50). Peace offerings are only half as effective. When someone
+    it fears walks in, it's 15% worse.
+  </Step>
+</Steps>
+
+When it does accept someone, it tells them the first time they come aboard.
+
+## Forced claims
+
+Hitting an unclaimed TARDIS three times in a row as the person who found it forces it to accept you. It works, but at a
+price: +35 trauma, +40 of it yours, and +30 fear of you. You start your relationship already halfway to PTSD.
+
+## Using it in reactions
+
+`trauma` is the TARDIS's total, so it works in every event:
+
+```json
+"landing": [
+  { "type": "particles", "particle": "minecraft:smoke", "count": 4, "if": "trauma > 50" }
+]
+```

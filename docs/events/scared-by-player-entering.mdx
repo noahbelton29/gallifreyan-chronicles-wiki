@@ -1,0 +1,79 @@
+---
+title: scared_by_player_entering
+description: Fires a second after someone the TARDIS dreads walks in.
+---
+
+<EventInfo
+  name="scared_by_player_entering"
+  fires="someone it dreads comes aboard"
+  you="the person who walked in"
+  numbers="severity"
+  cooldown="1 minute per person"
+  refuse="no"
+  builtin="defensive, aggressive"
+/>
+
+The TARDIS sees someone it's afraid of come through the doors, and gets a fright. Everyone inside sees it: the lights
+jump and the room lurches, for longer the worse it is. Then your reaction gets its turn.
+
+## When it fires
+
+Each time a player arrives inside a TARDIS (from outside, or from a different TARDIS), it works out a **severity**
+from 0 to 1. If that's at least **0.17**, and it hasn't had a fright from this person in the last minute, it reacts
+**one second later**, as long as they're still inside.
+
+Spectators and players who've only just logged in don't count.
+
+## Severity
+
+Severity starts from fear and gets worse with history:
+
+> fear ÷ 60 (most 1) × (1 + hits × 0.0125, counting up to 20 hits, + 0.25 if betrayed + 0.15 × PTSD strength)
+
+So:
+
+- it can't fire at all under about 10 fear (unease)
+- by 60 fear (terrified) it's at full strength before anything else is added
+- each unforgiven mallet hit makes it 1.25% worse (25% at most), betrayal 25% worse, fresh PTSD 15% worse
+- it never goes above 1
+
+A TARDIS with **PTSD** can also get a fright from someone it isn't afraid of at all. If it hasn't
+[accepted](../mind/trauma.mdx#ptsd) them, there's a separate edge of 0.45 to 0.8 (times its PTSD strength) on every
+entry. Whichever is bigger is used.
+
+## What happens
+
+1. A fright plays for everyone inside. It lasts from 4 seconds at the lowest severity to 15 at full.
+2. The person who walked in gets an advancement for making it jump.
+3. Your actions run, at the console.
+
+The event itself doesn't change stress, trust or fear. Anything like that is up to you.
+
+## What you can use
+
+Everything, including `severity`. [`lash_out`](../reactions/actions.md#lash_out) is built for this: it does more damage
+the higher the severity, and only fires above its `from_severity`.
+
+## What the built-in personalities do
+
+| Personality | Does |
+|---|---|
+| obedient | nothing |
+| submissive | nothing |
+| defensive | lashes out from severity 0.65, for 1 to 3 damage, then reveals if it did |
+| aggressive | lashes out from severity 0.35, for 2 to 6 damage, then reveals if it did |
+
+## Ideas
+
+```json title="Hides instead of fighting"
+"scared_by_player_entering": [
+  { "type": "add_stress", "amount": 10 },
+  { "type": "message", "colour": "gray", "key": "mallet_seen_flinch", "if": "severity > 0.5" }
+]
+```
+
+```json title="A trait that won't let them in again"
+"scared_by_player_entering": [
+  { "type": "slam_doors", "lock": true, "if": "severity > 0.8" }
+]
+```

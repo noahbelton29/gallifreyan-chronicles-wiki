@@ -1,0 +1,127 @@
+---
+title: Trust
+description: How a TARDIS learns to trust someone, how it loses it, and betrayal.
+---
+
+<div className="infobox">
+  <div className="infobox-title">Trust</div>
+  <table>
+    <tbody>
+      <tr><th>Belongs to</th><td>each person</td></tr>
+      <tr><th>Range</th><td>0 to 100</td></tr>
+      <tr><th>Fades</th><td>never on its own</td></tr>
+      <tr><th>Owner starts at</th><td>50</td></tr>
+      <tr><th>Condition word</th><td><code>trust</code></td></tr>
+      <tr><th>Action</th><td><code>add_trust</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+**Trust** is how much the TARDIS believes in one particular person. Everyone it meets gets their own number, and unlike
+stress and fear it doesn't drift back by itself. Trust is earned slowly and kept until something takes it away.
+
+It's the second thing [`refuses_to_fly_when`](../files/personality-file.md#refuses_to_fly_when) checks: with
+`trust_below` set, a pilot it doesn't trust enough gets refused, however calm it is.
+
+## Where it starts
+
+| Who | Starting trust |
+|---|---|
+| the owner | 50, or the trait's `trust.starts_at` |
+| anyone else | the trait's `trust.strangers_start_at`, or `trust.starts_at`, or 50 |
+| anyone, if nobody owns it yet | 0 |
+
+With more than one trait setting a start, the lowest one wins. Distrusting starts its owner at 12, which makes for a
+rough first few days.
+
+## What it does at each level
+
+<Meter
+  zones={[
+    {from: 0, to: 5, label: '', tone: 'danger'},
+    {from: 5, to: 20, label: 'wary', tone: 'hot'},
+    {from: 20, to: 35, label: 'cautious', tone: 'warn'},
+    {from: 35, to: 100, label: 'comfortable', tone: 'calm'},
+  ]}
+  markers={[{at: 40, label: 'forgives'}, {at: 75, label: 'reveals'}]}
+/>
+
+| Trust | Effect |
+|---|---|
+| under 5 | Every control it's touched sticks. Nothing moves for them. |
+| 5 to 20 | Controls stick 60% of the time near 5, falling to 25% near 20. |
+| 20 to 35 | Controls stick 10% of the time. |
+| 35 and up | Controls never stick because of trust. |
+| 40 | A betrayed TARDIS forgives at this point. Strokes from people it trusts this much calm it better when it's stressed. |
+| 75 | If this is the owner, it reveals its personality, and all its stress gains are cut by a quarter. |
+| 100 | There's an advancement for this, and you'll have earned it. |
+
+Being [afraid](fear.mdx) of someone adds another 20% to their chance of a control sticking.
+
+When a control sticks for someone it barely trusts (under 35) and isn't scared of, it gains 2 trust. It's learning their
+hands. Players who keep at it get there in the end.
+
+## How it's earned
+
+| Cause | Trust | Limits |
+|---|---|---|
+| a calm landing (stress under 30) | +2 | everyone aboard it isn't afraid of |
+| taking off when it's happy to | +1 | at most once a minute |
+| spending time aboard | +0.75 every 2 minutes | 6 a day, stops at 70, not while AFK |
+| clearing debris inside it | +0.4 a block | 4 a day, stops at 70 |
+| reading a backstory note inside it | +3 | once per note, stops at 70 |
+| stroking the console | about +0.3 | stops at 60 |
+| a peace offering | about +2 | 6 a day, stops at 70 |
+| a control sticking while it's still learning you | +2 | trust under 35, not afraid |
+
+Most of these stop at 60 or 70. Getting a TARDIS's trust right to the top takes calm landings and a long time, not
+grinding.
+
+None of it counts for a TARDIS that isn't claimed yet, unless you're the one who found it, or while it's afraid of you.
+
+## How it's lost
+
+| Cause | Trust |
+|---|---|
+| hit with the mallet | −6 |
+| being cowed into flying | −4 |
+| the pilot keeps pulling when it balks, then it gives in | −3, −6, −9 or −12 |
+| the [`fight`](../reactions/actions.md#fight) action | −1 |
+| being stroked long after it's had enough | −0.5 |
+| **betrayal** | −40 |
+
+### Traits
+
+`trust.gained` and `trust.lost` multiply every gain and every loss. Loyal gains 60% faster and loses at 60% of the usual
+rate. Mallet hits use `trust.lost_when_abused` instead: Distrusting uses 2.5 there, so every hit takes 15 trust instead
+of 6.
+
+## Betrayal
+
+If someone the TARDIS trusted (50 or more when they started) hits it **eight times in one beating**, it's betrayed. A
+beating ends after five minutes without a hit.
+
+Betrayal costs 40 trust on the spot. Until it forgives them, it gets worse:
+
+- traits with an [`if_betrayed`](../files/traits.md#other-fields) section switch to those multipliers. Loyal goes from
+  gaining trust 1.6× as fast to half as fast, loses it 1.5× as fast, and takes trauma twice as hard.
+- it's wary of their strokes, and peace offerings from them work half as well
+- if it gets scared of them when they walk in, it's a quarter worse
+
+It forgives once their trust climbs back to 40, and tells them so. Betrayal only happens once per person per betrayal,
+and only for TARDISes that can be betrayed. A trait has to have an `if_betrayed` section.
+
+## Using it in reactions
+
+`trust` is about "you", so it only works in events that have someone. That's every event except `taking_off` and
+`landing`.
+
+```json
+"mallet_hit": [
+  {
+    "if": "trust > 60",
+    "then": [{ "type": "message", "key": "mallet_shudders" }],
+    "else": [{ "type": "hit_back" }]
+  }
+]
+```

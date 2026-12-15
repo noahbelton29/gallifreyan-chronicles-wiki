@@ -1,0 +1,81 @@
+---
+title: mallet_seen
+description: Fires when someone the TARDIS is afraid of holds the mallet near its console.
+---
+
+<EventInfo
+  name="mallet_seen"
+  fires="someone it's afraid of holds the mallet near the console"
+  you="the person holding the mallet"
+  numbers="none"
+  cooldown="5 seconds per person"
+  refuse="no"
+  builtin="all four"
+/>
+
+`mallet_seen` is the TARDIS noticing a threat before it lands. It only happens once the TARDIS has learned to be
+afraid of someone. The first time anyone picks up the mallet, it doesn't know to worry yet.
+
+It's the best place for a personality to show *anticipation*: flinching, bracing, warning them off.
+
+## When it fires
+
+All of these have to be true:
+
+- the player is holding the mallet
+- they're **inside** the TARDIS, within 10 blocks of the console. Holding it outside by the police box doesn't count.
+- its fear of them is at least **afraid** (30 or more). See [the fear ladder](../mind/fear.mdx#the-ladder).
+- it hasn't reacted to them in the last 5 seconds
+
+So it keeps firing every 5 seconds for as long as they stand there holding it.
+
+## What's already happened
+
+Every time it fires, *before* your actions run:
+
+- fear of them goes up by 2
+- stress goes up by 2
+
+Afterwards, traits set to `it_sees_the_mallet` are revealed.
+
+The fear going up means that waving the mallet around a TARDIS that's afraid of you, without ever swinging it, will
+slowly push it towards terrified. That's deliberate.
+
+## What you can use
+
+Everything: `trust`, `fear`, `is_owner`, `is_inside` and the rest, plus `message`, `hit_back`, `shock` and so on. The
+reaction happens at the console.
+
+## What the built-in personalities do
+
+| Personality | Does |
+|---|---|
+| obedient | a sharp, high sound, and a grey message that it flinches |
+| submissive | the same |
+| defensive | locks the doors, the lock sound, a gold message that it braces, reveals |
+| aggressive | big sparks, shocks everyone within 4 blocks for 2, a red warning, slams the doors, reveals |
+
+## Ideas
+
+```json title="Pleads with its owner, warns off strangers"
+"mallet_seen": [
+  {
+    "if": "is_owner",
+    "then": [{ "type": "message", "key": "mallet_seen_flinch" }],
+    "else": [{ "type": "sparks", "size": "big" }, { "type": "message", "colour": "red", "key": "mallet_seen_threatens" }]
+  }
+]
+```
+
+```json title="Locks you out of the console room... from the inside"
+"mallet_seen": [
+  { "type": "lock_doors", "if": "fear > 50" }
+]
+```
+
+:::tip
+
+This event fires *a lot*, every 5 seconds. Keep it cheap and quiet, or give it a `chance`, otherwise a player holding
+the mallet gets a wall of messages. Messages to the same player already have a short cooldown of their own.
+
+:::

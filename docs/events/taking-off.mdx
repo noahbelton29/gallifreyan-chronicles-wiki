@@ -1,0 +1,66 @@
+---
+title: taking_off
+description: Fires every time the TARDIS takes off. It isn't about anyone in particular.
+---
+
+<EventInfo
+  name="taking_off"
+  fires="every take-off, once it's actually going"
+  you="nobody"
+  numbers="none"
+  cooldown="none"
+  refuse="no, it's already going"
+  builtin="none"
+/>
+
+`taking_off` fires once the TARDIS is actually leaving, after any [`unwilling_to_fly`](unwilling-to-fly.mdx) has
+been settled. It's for atmosphere: a TARDIS that groans as it goes, throws sparks when it's in a state, or settles
+itself on the way out.
+
+None of the built-in personalities use it. It's all yours.
+
+## What's already happened
+
+The mind has already reacted to the take-off by the time your actions run:
+
+| If | Then |
+|---|---|
+| it landed less than 30 seconds ago | +10 stress |
+| any of its systems are damaged | +8 stress |
+| it's at 50 stress or more, and its personality never refuses | the personality is revealed |
+| it's dyslexic | the coordinates may already have been muddled |
+
+So `stress` in a condition here includes any of that.
+
+## What you can use
+
+Only things about the TARDIS itself: `stress`, `trauma`, `has_trait(...)`, sounds, sparks, particles, doors, stress,
+`reveal`. There's no "you", because a take-off isn't about one person, so `trust`, `fear`, `message` and the like
+won't load here.
+
+## Ideas
+
+```json title="Struggles into the vortex when upset"
+"taking_off": [
+  { "type": "sparks", "size": "big", "if": "stress > 60" },
+  { "type": "sound", "sound": "gallifreyan_chronicles:tardis_drum", "pitch": 0.5, "if": "stress > 60" }
+]
+```
+
+```json title="A trait that finds flying soothing"
+"taking_off": [
+  { "type": "add_stress", "amount": -5 }
+]
+```
+
+```json title="Locks up behind itself"
+"taking_off": ["lock_doors"]
+```
+
+:::caution
+
+Adding stress here makes it worse in flight. Past 50 it [keeps climbing](../mind/stress.mdx#what-happens-at-each-level)
+until it lands, and at 95 it crash-lands. A `taking_off` that adds 20 stress to an already uneasy TARDIS can turn
+every flight into a crash.
+
+:::

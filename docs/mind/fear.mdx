@@ -1,0 +1,100 @@
+---
+title: Fear
+description: The fear ladder from calm to terrified, how fear fades, and why it doesn't for people who hurt it.
+---
+
+<div className="infobox">
+  <div className="infobox-title">Fear</div>
+  <table>
+    <tbody>
+      <tr><th>Belongs to</th><td>each person</td></tr>
+      <tr><th>Range</th><td>0 to 100</td></tr>
+      <tr><th>Fades</th><td>1 point every 15 seconds</td></tr>
+      <tr><th>Condition words</th><td><code>fear</code>, <code>is_cowed</code></td></tr>
+      <tr><th>Action</th><td><code>add_fear</code></td></tr>
+      <tr><th>Trait field</th><td><code>fear.fades</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+**Fear** is how scared the TARDIS is of one particular person. In practice that almost always means someone who's been
+using the mallet on it. It's the number behind most of the dramatic stuff: flinching, freezing, lashing out at someone
+the moment they walk in.
+
+## The ladder
+
+Fear works as a ladder. Each step adds one new behaviour on top of the last, so they don't all hit at once.
+
+<Meter
+  zones={[
+    {from: 0, to: 10, label: 'calm', tone: 'calm'},
+    {from: 10, to: 30, label: 'uneasy', tone: 'warn'},
+    {from: 30, to: 60, label: 'afraid', tone: 'hot'},
+    {from: 60, to: 100, label: 'terrified', tone: 'danger'},
+  ]}
+/>
+
+| Level | Fear | What changes |
+|---|---|---|
+| **Calm** | under 10 | Nothing. |
+| **Uneasy** | 10 | The lights dip and the hum warps when they come aboard. |
+| **Afraid** | 30 | Controls stick 20% more for them. It flinches whenever they hold the mallet near the console (that's [`mallet_seen`](../events/mallet-seen.mdx)). It won't take trust from them for keeping it company, and treats their strokes warily. |
+| **Terrified** | 60 | If they've ever hurt it, it **freezes**. No control moves for them at all, and the next mallet hits go to [`mallet_hit_while_terrified`](../events/mallet-hit-while-terrified.mdx) instead. |
+
+Freezing needs both: fear of 60 or more *and* at least one unforgiven mallet hit from that person. Someone it's
+terrified of for other reasons (because your reaction added fear, say) doesn't freeze it.
+
+## How it fades, and when it doesn't
+
+Fear drops by 1 point every 15 seconds, about 4 a minute. `fear.fades` on a trait changes that: Forgiving uses 1.6,
+Grudge Holder uses 0.6.
+
+There's one big exception. **For someone who has hurt it, fear can't fade below a floor.** The floor is 60% of whichever
+is bigger:
+
+- the trauma that person has caused it, or
+- 50 × its [PTSD](trauma.mdx#ptsd) strength (so 50 for fresh PTSD, falling as it recovers)
+
+So if you've done 40 trauma's worth of damage to a TARDIS, it stays at 24 fear around you, uneasy, until that trauma
+heals or it forgives your hits. That's what makes the mallet a decision instead of a free shortcut.
+
+## What changes it
+
+| Cause | Fear |
+|---|---|
+| hit with the mallet | + your personality's [`fear_per_hit`](../files/personality-file.md#mallet) (15 by default) |
+| holding the mallet near it while it's already afraid of you | +2 |
+| forcing an unclaimed TARDIS to accept you with the mallet | +30 |
+| stroking the console | about −2 |
+| a peace offering | −15, less if you give several in a row |
+| your own [`add_fear`](../reactions/actions.md#add_fear) | whatever you say |
+
+## Cowed
+
+A personality that refuses to fly will still fly for someone it fears enough. That point is
+[`fear_needed_to_obey`](../files/personality-file.md#mallet). Leave it out and fear never makes it obey.
+
+Being cowed isn't free:
+
+- it still counts as unwilling, so its personality gets revealed
+- it gains 4 stress and loses 4 trust in the pilot
+- the pilot's trauma goes up by 1, which raises the fear floor slightly every time
+
+Snapping a TARDIS out of terror also leaves it cowed for that person for 30 seconds. See
+[`mallet_hit_while_terrified`](../events/mallet-hit-while-terrified.mdx).
+
+`is_cowed` in a condition is true whenever either of those applies.
+
+## Using it in reactions
+
+`fear` is about "you", so it needs an event with someone in it:
+
+```json
+"mallet_seen": [
+  {
+    "if": "fear > 60",
+    "then": ["lock_doors", { "type": "message", "key": "mallet_cowers" }],
+    "else": [{ "type": "sparks" }]
+  }
+]
+```

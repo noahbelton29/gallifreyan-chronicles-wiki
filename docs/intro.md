@@ -24,7 +24,7 @@ it actually *does* when something happens to it. Some TARDISes sulk and some loc
 back.
 
 Every TARDIS gets one personality when its mind is first rolled, picked at random. On top of that it can have a few
-[traits](traits), which nudge the numbers around and can react to things too.
+[traits](files/traits.md), which nudge the numbers around and can react to things too.
 
 You don't need to know any Java to make your own. A personality is one JSON file in a data pack. The mod checks it
 when the world loads, and if you've made a mistake it tells you what's wrong in the log instead of quietly ignoring it.
@@ -44,21 +44,23 @@ logic, so you can say things like "if it trusts this person less than 20, refuse
 
 ## Where to start
 
-If you've never made a data pack before, go to [Your first personality](first-personality). It goes from an empty
+If you've never made a data pack before, go to [Your first personality](first-personality.md). It goes from an empty
 folder to a working TARDIS that hates being hit, and takes about ten minutes.
 
-If you already know your way around data packs, the reference pages are probably what you want:
+If you already know your way around data packs, the reference pages are probably what you want. If you want your
+reactions to *fit*, read how a TARDIS thinks first.
 
 | Page | What's on it |
 |---|---|
-| [The personality file](personality-file) | every top-level field and its default |
-| [Events](events) | the things a TARDIS can react to |
-| [Actions](actions) | everything it can do |
-| [Ifs, chances and random picks](logic) | making reactions depend on something |
-| [Conditions](conditions) | what you can write inside an `if` |
-| [Traits](traits) | the smaller add-ons that stack on a personality |
-| [Examples](examples) | complete files you can copy |
-| [When it won't load](troubleshooting) | reading the error messages |
+| [How a TARDIS thinks](mind/overview.mdx) | stress, trust, fear and trauma, and what each one does |
+| [The personality file](files/personality-file.md) | every top-level field and its default |
+| [Events](events/index.mdx) | the things a TARDIS can react to |
+| [Actions](reactions/actions.md) | everything it can do |
+| [Ifs, chances and random picks](reactions/logic.md) | making reactions depend on something |
+| [Conditions](reactions/conditions.md) | what you can write inside an `if` |
+| [Traits](files/traits.md) | the smaller add-ons that stack on a personality |
+| [Examples](examples.md) | complete files you can copy |
+| [When it won't load](troubleshooting.md) | reading the error messages |
 
 ## A quick taste
 
@@ -85,6 +87,6 @@ That's genuinely all it takes. Drop it in a data pack, run `/reload`, and new TA
 
 ## See also
 
-- [Your first personality](first-personality)
-- [Traits](traits)
-- [Examples](examples)
+- [Your first personality](first-personality.md)
+- [Traits](files/traits.md)
+- [Examples](examples.md)
