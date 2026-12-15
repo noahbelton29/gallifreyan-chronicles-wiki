@@ -3,17 +3,10 @@ title: stroked_too_much
 description: Fires when someone keeps stroking the console long after the TARDIS has had enough.
 ---
 
-| | |
-|---|---|
-| Fires when | it loses its temper with someone stroking it |
-| "You" is | the person stroking it |
-| Extra numbers | severity |
-| Cooldown | resets after 30 seconds left alone |
-| Can stop a take-off | no |
-| Used by | all four |
+Fires when the TARDIS loses its temper with someone stroking it. "You" is the person stroking it, and `severity` is available. All four built-in personalities use it.
 
-Stroking the console is the kind way to calm a TARDIS down. It's also possible to overdo it, and `stroked_too_much` is
-the moment it snaps.
+Stroking the console calms a TARDIS down. Stroking it too much annoys it, and `stroked_too_much` fires when it's had
+enough.
 
 ## How stroking works
 
@@ -62,7 +55,7 @@ Everything. Lashing out is the natural fit, with `from_severity` picking how qui
 | defensive | a small shield that pushes them back |
 | aggressive | small sparks, +2 stress, lashes out from severity 0.6 for 1 to 4 damage |
 
-## Ideas
+## Examples
 
 ```json title="Grumbles, then shoves"
 "stroked_too_much": [

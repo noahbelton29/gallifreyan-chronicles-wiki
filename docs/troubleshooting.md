@@ -3,8 +3,7 @@ title: When it won't load
 ---
 
 If a personality or trait has a mistake in it, the mod refuses to load that one file and writes down why. The rest of
-your pack still loads. Nothing gets half-loaded with the broken bits quietly skipped. That's deliberate: a TARDIS that
-silently ignores half its reactions is much harder to debug than one that tells you what's wrong.
+your pack still loads. It never loads half a file and skips the broken bits.
 
 ## Finding the error
 
@@ -17,8 +16,8 @@ Couldn't parse data file 'example_addon:example_personality' from 'example_addon
 'add_stress' doesn't have "amout". Its settings are "amount", and any action can have "if" and "chance"
 ```
 
-The part after the file name is the useful bit. Ignore anything after `missed input:`, that's just the game repeating
-your JSON back at you.
+Read the part after the file name. Anything after `missed input:` is the game printing your JSON again, so you can
+ignore it.
 
 ## Common errors
 

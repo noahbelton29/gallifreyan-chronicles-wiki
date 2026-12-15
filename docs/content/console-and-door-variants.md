@@ -3,11 +3,7 @@ title: Console and door retextures
 sidebar_label: Console and door retextures
 ---
 
-| | |
-|---|---|
-| Folders | `data/<ns>/tardis_console_variant/`, `data/<ns>/tardis_door_variant/` |
-| Java needed | no |
-| Reloads with | `/reload` for the data, F3+T for the textures |
+These go in `data/<ns>/tardis_console_variant/` and `data/<ns>/tardis_door_variant/`, with textures under `assets/`. Use `/reload` for the JSON files and F3+T for the textures.
 
 A variant reuses an existing console or door model with a different texture. You don't need to touch any models.
 

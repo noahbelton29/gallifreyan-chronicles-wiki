@@ -2,11 +2,7 @@
 title: Skies
 ---
 
-| | |
-|---|---|
-| Folders | `data/<ns>/dimension_sky/`, `data/<ns>/celestial_body/` |
-| Java needed | no |
-| Reloads with | `/reload` |
+Skies go in `data/<ns>/dimension_sky/` and the things in them in `data/<ns>/celestial_body/`. Run `/reload` after changing them.
 
 A **dimension sky** replaces the sky of one dimension: its colour, its stars, and what's in it. A **celestial body** is
 a sun, moon or planet that skies can use.

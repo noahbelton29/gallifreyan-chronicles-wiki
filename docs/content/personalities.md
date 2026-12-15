@@ -3,15 +3,11 @@ title: TARDIS personalities and traits
 sidebar_label: Personalities and traits
 ---
 
-| | |
-|---|---|
-| Folder | `data/<namespace>/tardis_personality/`, `data/<namespace>/tardis_trait/` |
-| Java needed | no |
-| Reloads with | `/reload` |
+Personalities go in `data/<ns>/tardis_personality/` and traits in `data/<ns>/tardis_trait/`. Run `/reload` after changing them.
 
 A **TARDIS personality** decides how a TARDIS in Gallifreyan Chronicles behaves when it's pushed around. It covers
 whether it'll refuse to take off when it's stressed or doesn't trust you, how it takes being hit with the mallet, and what
-it actually *does* when something happens to it.
+it does when something happens to it.
 
 Every TARDIS gets one personality when its mind is first rolled, picked at random. On top of that it can have a few
 [traits](../files/traits.md), which nudge the numbers around and can react to things too.

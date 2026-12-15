@@ -3,17 +3,10 @@ title: mallet_hit
 description: Fires every time someone hits the TARDIS with the mallet, unless it's frozen in terror.
 ---
 
-| | |
-|---|---|
-| Fires when | it's hit with the mallet and isn't frozen |
-| "You" is | whoever swung it |
-| Extra numbers | none |
-| Cooldown | none, every hit |
-| Can stop a take-off | no |
-| Used by | obedient, aggressive |
+Fires on every mallet hit, unless the TARDIS is frozen in terror. "You" is whoever swung it. The obedient and aggressive personalities use it.
 
-The mallet is the mod's big blunt tool for a stubborn TARDIS, and `mallet_hit` is the TARDIS's answer to it. A lot
-happens on every hit before your actions get a turn. Knowing what it is helps you write reactions that fit.
+The mod does several things on every hit before your actions run. They're listed below, so you don't write reactions
+that repeat them.
 
 ## Everything that happens on a hit
 
@@ -37,7 +30,7 @@ happens on every hit before your actions get a turn. Knowing what it is helps yo
    flinch from 30 to 60, and cowering above that.
 
 Betrayal and forced claims take over the whole hit. A TARDIS that's been betrayed doesn't also hit back on that
-swing. The moment is about the betrayal.
+swing.
 
 ## What you can use
 
@@ -57,7 +50,7 @@ what you want: `"if": "fear > 50"` means "if this hit pushed it past 50".
 
 Submissive and defensive leave it to the default message.
 
-## Ideas
+## Examples
 
 ```json title="Only fights back against strangers"
 "mallet_hit": [

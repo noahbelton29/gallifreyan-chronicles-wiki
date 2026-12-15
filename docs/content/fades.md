@@ -3,11 +3,7 @@ title: Materialisation fades
 sidebar_label: Fades
 ---
 
-| | |
-|---|---|
-| Folder | `data/<ns>/tardis_fade/` |
-| Java needed | no |
-| Reloads with | `/reload` |
+Fades go in `data/<ns>/tardis_fade/`. Run `/reload` after changing them.
 
 A fade controls how the exterior fades out on take-off and back in on landing. There are two types: `fade`, which goes
 smoothly, and `pulse`, which throbs in and out the way it does on screen.

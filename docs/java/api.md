@@ -152,6 +152,6 @@ on the client. See [Client addons](client.md#monitor-pages).
 
 ## Anything else
 
-The API is small on purpose. For anything it doesn't cover, use the mod's classes directly (they're all in the common
+For anything it doesn't cover, use the mod's classes directly (they're all in the common
 jar) or a [mixin](getting-started.md#mixins). Code outside `addon.api` can change between versions, so check your
 addon against each new release.

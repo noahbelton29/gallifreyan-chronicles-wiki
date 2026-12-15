@@ -85,7 +85,7 @@ That's already a working personality. The rest of this page adds some character 
 
 :::note
 
-Being unwilling and actually refusing are separate on purpose. Once stress or trust crosses the line, the TARDIS fires
+Being unwilling and refusing are separate things. Once stress or trust crosses the line, the TARDIS fires
 `unwilling_to_fly`, but it only refuses if one of the actions there says so. An empty `unwilling_to_fly`, or none at
 all, means a TARDIS that always flies no matter how it feels.
 

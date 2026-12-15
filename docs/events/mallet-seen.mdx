@@ -3,19 +3,12 @@ title: mallet_seen
 description: Fires when someone the TARDIS is afraid of holds the mallet near its console.
 ---
 
-| | |
-|---|---|
-| Fires when | someone it's afraid of holds the mallet near the console |
-| "You" is | the person holding the mallet |
-| Extra numbers | none |
-| Cooldown | 5 seconds per person |
-| Can stop a take-off | no |
-| Used by | all four |
+Fires every 5 seconds while someone the TARDIS is afraid of holds the mallet near the console. "You" is the person holding it. All four built-in personalities use it.
 
 `mallet_seen` is the TARDIS noticing a threat before it lands. It only happens once the TARDIS has learned to be
 afraid of someone. The first time anyone picks up the mallet, it doesn't know to worry yet.
 
-It's the best place for a personality to show *anticipation*: flinching, bracing, warning them off.
+Use it for reactions before the hit: flinching, bracing, warning them off.
 
 ## When it fires
 
@@ -38,7 +31,7 @@ Every time it fires, *before* your actions run:
 Afterwards, traits set to `it_sees_the_mallet` are revealed.
 
 The fear going up means that waving the mallet around a TARDIS that's afraid of you, without ever swinging it, will
-slowly push it towards terrified. That's deliberate.
+slowly push it towards terrified.
 
 ## What you can use
 
@@ -54,7 +47,7 @@ reaction happens at the console.
 | defensive | locks the doors, the lock sound, a gold message that it braces, reveals |
 | aggressive | big sparks, shocks everyone within 4 blocks for 2, a red warning, slams the doors, reveals |
 
-## Ideas
+## Examples
 
 ```json title="Pleads with its owner, warns off strangers"
 "mallet_seen": [

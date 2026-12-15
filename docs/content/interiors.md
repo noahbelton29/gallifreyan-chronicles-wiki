@@ -2,11 +2,7 @@
 title: Interiors
 ---
 
-| | |
-|---|---|
-| Folders | `data/<ns>/tardis_interior/`, `data/<ns>/structure/` |
-| Java needed | no |
-| Reloads with | `/reload` |
+Interiors go in `data/<ns>/tardis_interior/`, with their structures in `data/<ns>/structure/`. Run `/reload` after changing them.
 
 An interior is a structure file (`.nbt`) plus a small JSON file that names it. Players switch to it from the
 **Interior** page of the TARDIS monitor.

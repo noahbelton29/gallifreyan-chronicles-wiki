@@ -3,19 +3,9 @@ title: unwilling_to_fly
 description: Fires when someone tries to take off and the TARDIS doesn't want to go.
 ---
 
-| | |
-|---|---|
-| Fires when | the take-off lever is pulled and it's unwilling |
-| "You" is | the pilot (who, but not where) |
-| Extra numbers | none |
-| Cooldown | none, every pull |
-| Can stop a take-off | yes: balk, refuse, fight |
-| Used by | submissive, defensive, aggressive |
+Fires on every pull of the take-off lever while the TARDIS doesn't want to go. "You" is the pilot. It's the only event that can stop a take-off, with `balk`, `refuse` or `fight`. Used by the submissive, defensive and aggressive personalities.
 
-`unwilling_to_fly` is the event that decides whether the TARDIS goes. It's the only event that can stop a flight, and
-the one players will meet most often.
-
-It **doesn't** fire on every take-off, only when the TARDIS is *unwilling*. A happy TARDIS never runs these actions.
+It doesn't fire on every take-off, only when the TARDIS is *unwilling*. A happy TARDIS never runs these actions.
 
 ## When it fires
 
@@ -58,7 +48,7 @@ not where they're standing.
 | defensive | +2 stress, refuses, throws up a shield around the console, locks the doors, reveals |
 | aggressive | fights, slams the doors and locks them, reveals |
 
-## Ideas
+## Examples
 
 ```json title="Lets the owner coax it, refuses anyone else"
 "unwilling_to_fly": [

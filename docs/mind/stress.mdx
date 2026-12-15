@@ -3,14 +3,7 @@ title: Stress
 description: What stresses a TARDIS, how fast it calms down, and what happens at each level.
 ---
 
-| | |
-|---|---|
-| Belongs to | the whole TARDIS |
-| Range | 0 to 100 |
-| Fades | 1 point every 5 seconds |
-| Condition word | `stress` |
-| Action | `add_stress` |
-| Trait fields | `stress.builds_up`, `stress.calms_down` |
+Stress goes from 0 to 100 and drops by 1 point every 5 seconds. In conditions it's `stress`, the action is `add_stress`, and traits change it with `stress.builds_up` and `stress.calms_down`.
 
 **Stress** is how wound up the TARDIS is right now. It's the fastest of the four numbers: it spikes when something goes
 wrong and drains away again within a few minutes. It belongs to the TARDIS as a whole, so everyone aboard feels it.
@@ -31,8 +24,7 @@ Stress is what usually decides whether a TARDIS will fly. It's the main thing
 | 75 and up | Panic. The alarm goes, and sparks fly off the console in flight. |
 | 95 and up | After at least a minute in the vortex, it crash-lands to get out of there. Stress is set to 60 afterwards. |
 
-Once it gets past 50 in flight, the only way out is down. That's on purpose. A TARDIS that's flown while frightened
-should be a problem the crew has to deal with.
+Once it gets past 50 in flight, stroking won't bring it down. You have to land.
 
 ## What raises it
 

@@ -4,7 +4,7 @@ description: How players find out a TARDIS's personality and traits, and how to 
 ---
 
 A new TARDIS doesn't tell anyone what it's like. Its personality, traits and disabilities all start hidden, and players
-work them out by living with it. Each discovery pops a toast and earns an advancement. There's one for finding every
+find them out by playing with it. Each discovery pops a toast and earns an advancement. There's one for finding every
 trait, and one for knowing everything about your own TARDIS.
 
 ## Who has to be watching
@@ -29,7 +29,7 @@ Each thing is only revealed once. After that, the reveals do nothing.
 ## How traits come out
 
 Every trait has a [`revealed_when`](../files/traits.md#revealed_when). The moment that names comes up, the trait is
-revealed. Here's what actually counts as each one:
+revealed. What counts as each:
 
 | `revealed_when` | Counts when |
 |---|---|

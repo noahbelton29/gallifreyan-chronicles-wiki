@@ -2,11 +2,7 @@
 title: Explorer notes
 ---
 
-| | |
-|---|---|
-| Folder | `data/<ns>/explorer_note/` |
-| Java needed | no |
-| Reloads with | `/reload` |
+Notes go in `data/<ns>/explorer_note/`. Run `/reload` after changing them.
 
 Explorer notes are the handwritten pages players find and read: logbook scraps, rumours, lore. Each file is one note.
 

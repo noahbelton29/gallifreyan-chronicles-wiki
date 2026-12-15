@@ -3,21 +3,14 @@ title: mallet_hit_while_terrified
 description: Fires when a TARDIS frozen in terror is hit, on the way to snapping out of it.
 ---
 
-| | |
-|---|---|
-| Fires when | it's hit while frozen in terror of the hitter |
-| "You" is | whoever swung it |
-| Extra numbers | progress |
-| Cooldown | none, every hit |
-| Can stop a take-off | no |
-| Used by | aggressive |
+Fires on each hit while the TARDIS is frozen in terror of the hitter. "You" is the hitter, and `progress` is available. Only the aggressive personality uses it.
 
 When a TARDIS is [terrified](../mind/fear.mdx#the-ladder) of someone who has hurt it, it **freezes**: nothing on the
 console moves for them. Hitting it again doesn't do the usual [`mallet_hit`](mallet-hit.mdx). It fires this event
 instead, and every hit brings it closer to **snapping out of it**.
 
-Most personalities leave this event alone and rely on the default messages. The
-aggressive personality uses it to fight like a cornered animal.
+Most personalities leave this event empty and get the default messages. The aggressive personality uses it to fight
+back.
 
 ## How snapping out works
 
@@ -50,7 +43,7 @@ Everything `mallet_hit` has, plus `progress`:
 | defensive | 3–5 | nothing, defaults only |
 | aggressive | 5–8 | savages them for 4 to 10 damage and sets them on fire for 3 seconds, then reveals if it did |
 
-## Ideas
+## Examples
 
 ```json title="Fights hard at first, gives up as it weakens"
 "mallet_hit_while_terrified": [

@@ -3,17 +3,10 @@ title: scared_by_player_entering
 description: Fires a second after someone the TARDIS dreads walks in.
 ---
 
-| | |
-|---|---|
-| Fires when | someone it dreads comes aboard |
-| "You" is | the person who walked in |
-| Extra numbers | severity |
-| Cooldown | 1 minute per person |
-| Can stop a take-off | no |
-| Used by | defensive, aggressive |
+Fires when someone the TARDIS dreads comes aboard, at most once a minute per person. "You" is the person who walked in, and `severity` is available. The defensive and aggressive personalities use it.
 
-The TARDIS sees someone it's afraid of come through the doors, and gets a fright. Everyone inside sees it: the lights
-jump and the room lurches, for longer the worse it is. Then your reaction gets its turn.
+When someone the TARDIS is afraid of comes in, the lights jump and the room shakes for everyone inside, for longer the
+more scared it is. Then your actions run.
 
 ## When it fires
 
@@ -62,7 +55,7 @@ the higher the severity, and only fires above its `from_severity`.
 | defensive | lashes out from severity 0.65, for 1 to 3 damage, then reveals if it did |
 | aggressive | lashes out from severity 0.35, for 2 to 6 damage, then reveals if it did |
 
-## Ideas
+## Examples
 
 ```json title="Hides instead of fighting"
 "scared_by_player_entering": [

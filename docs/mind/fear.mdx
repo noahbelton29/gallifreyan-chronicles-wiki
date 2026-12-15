@@ -3,18 +3,10 @@ title: Fear
 description: The fear ladder from calm to terrified, how fear fades, and why it doesn't for people who hurt it.
 ---
 
-| | |
-|---|---|
-| Belongs to | each person |
-| Range | 0 to 100 |
-| Fades | 1 point every 15 seconds |
-| Condition words | `fear`, `is_cowed` |
-| Action | `add_fear` |
-| Trait field | `fear.fades` |
+Fear goes from 0 to 100, is kept separately for each person, and drops by 1 point every 15 seconds. In conditions it's `fear` (and `is_cowed`), the action is `add_fear`, and traits change how fast it fades with `fear.fades`.
 
-**Fear** is how scared the TARDIS is of one particular person. In practice that almost always means someone who's been
-using the mallet on it. It's the number behind most of the dramatic stuff: flinching, freezing, lashing out at someone
-the moment they walk in.
+**Fear** is how scared the TARDIS is of one particular person. It's almost always someone who has been
+hitting it with the mallet. Flinching, freezing and lashing out at someone who walks in all depend on it.
 
 ## The ladder
 
@@ -36,14 +28,14 @@ terrified of for other reasons (because your reaction added fear, say) doesn't f
 Fear drops by 1 point every 15 seconds, about 4 a minute. `fear.fades` on a trait changes that: Forgiving uses 1.6,
 Grudge Holder uses 0.6.
 
-There's one big exception. **For someone who has hurt it, fear can't fade below a floor.** The floor is 60% of whichever
+For someone who has hurt it, fear can't fade below a floor. The floor is 60% of whichever
 is bigger:
 
 - the trauma that person has caused it, or
 - 50 × its [PTSD](trauma.mdx#ptsd) strength (so 50 for fresh PTSD, falling as it recovers)
 
 So if you've done 40 trauma's worth of damage to a TARDIS, it stays at 24 fear around you, uneasy, until that trauma
-heals or it forgives your hits. That's what makes the mallet a decision instead of a free shortcut.
+heals or it forgives your hits.
 
 ## What changes it
 

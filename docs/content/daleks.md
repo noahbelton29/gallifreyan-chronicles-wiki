@@ -3,11 +3,7 @@ title: Dalek types
 sidebar_label: Daleks
 ---
 
-| | |
-|---|---|
-| Folder | `data/<ns>/dalek_type/` |
-| Java needed | no |
-| Reloads with | `/reload` for the data, F3+T for the models and textures |
+Dalek types go in `data/<ns>/dalek_type/`. Use `/reload` for the JSON files and F3+T for models and textures.
 
 A Dalek type sets a Dalek's stats, its look, and where its sparks and smoke come from when it's damaged. When a Dalek
 spawns, its type is picked at random, weighted by `spawn_weight`.

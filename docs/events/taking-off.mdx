@@ -3,20 +3,10 @@ title: taking_off
 description: Fires every time the TARDIS takes off. It isn't about anyone in particular.
 ---
 
-| | |
-|---|---|
-| Fires when | every take-off, once it's actually going |
-| "You" is | nobody |
-| Extra numbers | none |
-| Cooldown | none |
-| Can stop a take-off | no, it's already going |
-| Used by | none |
+Fires on every take-off. There's no "you" in this event. None of the built-in personalities use it.
 
 `taking_off` fires once the TARDIS is actually leaving, after any [`unwilling_to_fly`](unwilling-to-fly.mdx) has
-been settled. It's for atmosphere: a TARDIS that groans as it goes, throws sparks when it's in a state, or settles
-itself on the way out.
-
-None of the built-in personalities use it.
+been settled. Use it for sounds, sparks and other effects on the way out.
 
 ## What's already happened
 
@@ -37,7 +27,7 @@ Only things about the TARDIS itself: `stress`, `trauma`, `has_trait(...)`, sound
 `reveal`. There's no "you", because a take-off isn't about one person, so `trust`, `fear`, `message` and the like
 won't load here.
 
-## Ideas
+## Examples
 
 ```json title="Struggles into the vortex when upset"
 "taking_off": [
